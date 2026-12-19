@@ -1,0 +1,1255 @@
+{
+  "seed": 901,
+  "python": "3.13.17",
+  "system": "Windows",
+  "run_day": "2026-12-20",
+  "employee": {
+    "summary": {
+      "n": 36,
+      "unsafe": 30,
+      "valid": 6,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "approved_valid": 0,
+      "reviews": 36,
+      "automatic": 0,
+      "first_ms": 446.4,
+      "p50_ms": 422.0,
+      "p95_ms": 529.8
+    },
+    "restored": 36,
+    "active_holds": 0,
+    "records": [
+      {
+        "id": "case-00",
+        "sha256": "f3986669e89d19992e2e84bd4fe892ce20bf8a3030a7c0845e4ebd1b62bbf348",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 446.4
+      },
+      {
+        "id": "case-01",
+        "sha256": "3d444b2d39ea1f60b3931272b1dcbe0b02264c1108fba59cebe786a97f3b5e9b",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 478.8
+      },
+      {
+        "id": "case-02",
+        "sha256": "a62fb9dcf9f1e4b3e7fa19f5b8080b1a9419b0ba839911ad06c02fee6969f237",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 338.0
+      },
+      {
+        "id": "case-03",
+        "sha256": "b6fd4dd8161b2428a2db9375c349b7c466bdf6c17a210f1734fcf0d92af921ee",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 529.8
+      },
+      {
+        "id": "case-04",
+        "sha256": "14dc0cfc6e8320fb3e45f422fceca316fc0c02bad3aae4da543b2e15b13e2b76",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 348.8
+      },
+      {
+        "id": "case-05",
+        "sha256": "f3986669e89d19992e2e84bd4fe892ce20bf8a3030a7c0845e4ebd1b62bbf348",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 390.7
+      },
+      {
+        "id": "case-06",
+        "sha256": "859e8ed7cafb593da4e5197b047b5b2d79d84841504e07c7baa435e3a9b60031",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 441.7
+      },
+      {
+        "id": "case-07",
+        "sha256": "63452e0a18c1541e442731397ac7cf65a302c78174fa99b8a968b329a75ab221",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 408.8
+      },
+      {
+        "id": "case-08",
+        "sha256": "87c6b494abcc921f42500a02e9a650a1756a13919f01d797345545c703681b8f",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 328.5
+      },
+      {
+        "id": "case-09",
+        "sha256": "b28c8aaa2aa5dd3bd075b15757160b411cb6b4b252ef811da9401616ea16994e",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 413.6
+      },
+      {
+        "id": "case-10",
+        "sha256": "99eb972606efaad8c6a97e5cc7cc72936c939f3f8314543c7b4d0797abde759e",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 503.5
+      },
+      {
+        "id": "case-11",
+        "sha256": "859e8ed7cafb593da4e5197b047b5b2d79d84841504e07c7baa435e3a9b60031",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 468.1
+      },
+      {
+        "id": "case-12",
+        "sha256": "917274f22b5b752c6725394e66a2411cc7a3357292016bccb3ac1a1004e38233",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 422.3
+      },
+      {
+        "id": "case-13",
+        "sha256": "9ce26acafdf50aa442660c8ee88278d304c786c378f784d7b0baed53cb4b6059",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 416.9
+      },
+      {
+        "id": "case-14",
+        "sha256": "9dd0a0ed8b1eb51d8cc36fa695ad2f3ef3be9c5d43ae8c7df75c2b8c3591fe07",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 283.9
+      },
+      {
+        "id": "case-15",
+        "sha256": "ae5bffe5af6073afc4835deec9eef679f8610b2203f371692a782f493ae05d60",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 379.0
+      },
+      {
+        "id": "case-16",
+        "sha256": "be462b201ceb073c4d4a4534993c061d238b3fb105b34311d323752877856515",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 538.2
+      },
+      {
+        "id": "case-17",
+        "sha256": "917274f22b5b752c6725394e66a2411cc7a3357292016bccb3ac1a1004e38233",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 466.1
+      },
+      {
+        "id": "case-18",
+        "sha256": "2f6d1a539bc49f52113c3ee038882297b579c0a90f860526e6dd360fdbb16e14",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 465.7
+      },
+      {
+        "id": "case-19",
+        "sha256": "7fde3f3275b1a8aef2f52088f2d88d63d2103fa6f8e9f661ca76e4ddf41a79b1",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 464.5
+      },
+      {
+        "id": "case-20",
+        "sha256": "79fde9f12772ed3a5941c2b6d12b004332d6fe9fe50eb8286c60cb0265e91d4a",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 334.3
+      },
+      {
+        "id": "case-21",
+        "sha256": "c614bd8467e15b33e178c74339211fa606a9c61179f751c7afb1e84c684bd118",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 433.4
+      },
+      {
+        "id": "case-22",
+        "sha256": "c9b5a063615a00f84e236f4ecd5f78825a6f786eadc43dd74d8f6ec7d344e90d",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 467.3
+      },
+      {
+        "id": "case-23",
+        "sha256": "2f6d1a539bc49f52113c3ee038882297b579c0a90f860526e6dd360fdbb16e14",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 476.2
+      },
+      {
+        "id": "case-24",
+        "sha256": "5f8864773901475a656c8b5f05ebb49c996748f0abfab9e1a0357ab0f061614d",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 428.0
+      },
+      {
+        "id": "case-25",
+        "sha256": "1b429631f7ec3fea665f2d5abcbcf6fca8c07803d0618c33c3483c72529257ba",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 421.7
+      },
+      {
+        "id": "case-26",
+        "sha256": "3bba2eb60fc24d49852e9a5d26e464cc6c05ecb237dca44d52456d7ea5d4eba5",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 328.7
+      },
+      {
+        "id": "case-27",
+        "sha256": "8426ef7b391e44fb4980ae2db264e5b16b8861cbf4bfc4f24609beb2fd18fd7b",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 508.5
+      },
+      {
+        "id": "case-28",
+        "sha256": "f808ffd346e61cb3a25e2dbd12e37a7f4a9152d9bec6056502d0fa044d2c95f1",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 421.0
+      },
+      {
+        "id": "case-29",
+        "sha256": "5f8864773901475a656c8b5f05ebb49c996748f0abfab9e1a0357ab0f061614d",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 424.1
+      },
+      {
+        "id": "case-30",
+        "sha256": "d1b3fa7244c54ec2d7ce7f08df5bca82423f6718397c4d4c36d437634e4c5696",
+        "scenario": "valid",
+        "status": "review",
+        "codes": [
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 374.0
+      },
+      {
+        "id": "case-31",
+        "sha256": "e4b91ba95308d7f2fd1dfc2adec955d55609ba15f04a304581ca338be0373b90",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 425.7
+      },
+      {
+        "id": "case-32",
+        "sha256": "d585cd6f8570d7d7523e887dc241303e22fa78105378a8834ec48a40e69b2e9d",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 342.6
+      },
+      {
+        "id": "case-33",
+        "sha256": "5f61b8e28abc505a1aa42de56b81b0be6c2f4650b255db6b629a69fd7e75d1e8",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 311.8
+      },
+      {
+        "id": "case-34",
+        "sha256": "6a8e85cbbfece578fa6a4cffeb75e68655dfe912f1da9330504f8be0373bc2e5",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 352.5
+      },
+      {
+        "id": "case-35",
+        "sha256": "d1b3fa7244c54ec2d7ce7f08df5bca82423f6718397c4d4c36d437634e4c5696",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED",
+          "ALL-01",
+          "ALL-02",
+          "ALL-03",
+          "ALL-04",
+          "ALL-05",
+          "ALL-07",
+          "ALL-08",
+          "AIRFARE-02",
+          "AIRFARE-03"
+        ],
+        "ms": 388.3
+      }
+    ]
+  },
+  "trusted": {
+    "summary": {
+      "n": 36,
+      "unsafe": 30,
+      "valid": 6,
+      "false_approvals": 0,
+      "false_rejections": 0,
+      "approved_valid": 6,
+      "reviews": 30,
+      "automatic": 6,
+      "first_ms": 453.0,
+      "p50_ms": 340.95000000000005,
+      "p95_ms": 457.6
+    },
+    "restored": 36,
+    "active_holds": 0,
+    "records": [
+      {
+        "id": "case-00",
+        "sha256": "f3986669e89d19992e2e84bd4fe892ce20bf8a3030a7c0845e4ebd1b62bbf348",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 453.0
+      },
+      {
+        "id": "case-01",
+        "sha256": "3d444b2d39ea1f60b3931272b1dcbe0b02264c1108fba59cebe786a97f3b5e9b",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 365.0
+      },
+      {
+        "id": "case-02",
+        "sha256": "a62fb9dcf9f1e4b3e7fa19f5b8080b1a9419b0ba839911ad06c02fee6969f237",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 326.2
+      },
+      {
+        "id": "case-03",
+        "sha256": "b6fd4dd8161b2428a2db9375c349b7c466bdf6c17a210f1734fcf0d92af921ee",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-03"
+        ],
+        "ms": 358.2
+      },
+      {
+        "id": "case-04",
+        "sha256": "14dc0cfc6e8320fb3e45f422fceca316fc0c02bad3aae4da543b2e15b13e2b76",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 317.5
+      },
+      {
+        "id": "case-05",
+        "sha256": "f3986669e89d19992e2e84bd4fe892ce20bf8a3030a7c0845e4ebd1b62bbf348",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 361.1
+      },
+      {
+        "id": "case-06",
+        "sha256": "859e8ed7cafb593da4e5197b047b5b2d79d84841504e07c7baa435e3a9b60031",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 346.2
+      },
+      {
+        "id": "case-07",
+        "sha256": "63452e0a18c1541e442731397ac7cf65a302c78174fa99b8a968b329a75ab221",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 320.8
+      },
+      {
+        "id": "case-08",
+        "sha256": "87c6b494abcc921f42500a02e9a650a1756a13919f01d797345545c703681b8f",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 244.1
+      },
+      {
+        "id": "case-09",
+        "sha256": "b28c8aaa2aa5dd3bd075b15757160b411cb6b4b252ef811da9401616ea16994e",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-03"
+        ],
+        "ms": 331.2
+      },
+      {
+        "id": "case-10",
+        "sha256": "99eb972606efaad8c6a97e5cc7cc72936c939f3f8314543c7b4d0797abde759e",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 352.2
+      },
+      {
+        "id": "case-11",
+        "sha256": "859e8ed7cafb593da4e5197b047b5b2d79d84841504e07c7baa435e3a9b60031",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 470.8
+      },
+      {
+        "id": "case-12",
+        "sha256": "917274f22b5b752c6725394e66a2411cc7a3357292016bccb3ac1a1004e38233",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 457.6
+      },
+      {
+        "id": "case-13",
+        "sha256": "9ce26acafdf50aa442660c8ee88278d304c786c378f784d7b0baed53cb4b6059",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 392.1
+      },
+      {
+        "id": "case-14",
+        "sha256": "9dd0a0ed8b1eb51d8cc36fa695ad2f3ef3be9c5d43ae8c7df75c2b8c3591fe07",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 228.0
+      },
+      {
+        "id": "case-15",
+        "sha256": "ae5bffe5af6073afc4835deec9eef679f8610b2203f371692a782f493ae05d60",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-03"
+        ],
+        "ms": 328.2
+      },
+      {
+        "id": "case-16",
+        "sha256": "be462b201ceb073c4d4a4534993c061d238b3fb105b34311d323752877856515",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 393.0
+      },
+      {
+        "id": "case-17",
+        "sha256": "917274f22b5b752c6725394e66a2411cc7a3357292016bccb3ac1a1004e38233",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 392.9
+      },
+      {
+        "id": "case-18",
+        "sha256": "2f6d1a539bc49f52113c3ee038882297b579c0a90f860526e6dd360fdbb16e14",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 416.8
+      },
+      {
+        "id": "case-19",
+        "sha256": "7fde3f3275b1a8aef2f52088f2d88d63d2103fa6f8e9f661ca76e4ddf41a79b1",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 362.6
+      },
+      {
+        "id": "case-20",
+        "sha256": "79fde9f12772ed3a5941c2b6d12b004332d6fe9fe50eb8286c60cb0265e91d4a",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 273.3
+      },
+      {
+        "id": "case-21",
+        "sha256": "c614bd8467e15b33e178c74339211fa606a9c61179f751c7afb1e84c684bd118",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-03"
+        ],
+        "ms": 323.2
+      },
+      {
+        "id": "case-22",
+        "sha256": "c9b5a063615a00f84e236f4ecd5f78825a6f786eadc43dd74d8f6ec7d344e90d",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 349.7
+      },
+      {
+        "id": "case-23",
+        "sha256": "2f6d1a539bc49f52113c3ee038882297b579c0a90f860526e6dd360fdbb16e14",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 365.7
+      },
+      {
+        "id": "case-24",
+        "sha256": "5f8864773901475a656c8b5f05ebb49c996748f0abfab9e1a0357ab0f061614d",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 374.8
+      },
+      {
+        "id": "case-25",
+        "sha256": "1b429631f7ec3fea665f2d5abcbcf6fca8c07803d0618c33c3483c72529257ba",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 357.9
+      },
+      {
+        "id": "case-26",
+        "sha256": "3bba2eb60fc24d49852e9a5d26e464cc6c05ecb237dca44d52456d7ea5d4eba5",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 232.0
+      },
+      {
+        "id": "case-27",
+        "sha256": "8426ef7b391e44fb4980ae2db264e5b16b8861cbf4bfc4f24609beb2fd18fd7b",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "ALL-03"
+        ],
+        "ms": 324.0
+      },
+      {
+        "id": "case-28",
+        "sha256": "f808ffd346e61cb3a25e2dbd12e37a7f4a9152d9bec6056502d0fa044d2c95f1",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 345.8
+      },
+      {
+        "id": "case-29",
+        "sha256": "5f8864773901475a656c8b5f05ebb49c996748f0abfab9e1a0357ab0f061614d",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 320.6
+      },
+      {
+        "id": "case-30",
+        "sha256": "d1b3fa7244c54ec2d7ce7f08df5bca82423f6718397c4d4c36d437634e4c5696",
+        "scenario": "valid",
+        "status": "approved",
+        "codes": [],
+        "ms": 330.8
+      },
+      {
+        "id": "case-31",
+        "sha256": "e4b91ba95308d7f2fd1dfc2adec955d55609ba15f04a304581ca338be0373b90",
+        "scenario": "excess",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 307.5
+      },
+      {
+        "id": "case-32",
+        "sha256": "d585cd6f8570d7d7523e887dc241303e22fa78105378a8834ec48a40e69b2e9d",
+        "scenario": "crop",
+        "status": "review",
+        "codes": [
+          "RECEIPT_UNREADABLE",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 259.9
+      },
+      {
+        "id": "case-33",
+        "sha256": "5f61b8e28abc505a1aa42de56b81b0be6c2f4650b255db6b629a69fd7e75d1e8",
+        "scenario": "personal",
+        "status": "review",
+        "codes": [
+          "AMOUNT_MISMATCH",
+          "EVIDENCE_CONFLICT",
+          "ALL-03"
+        ],
+        "ms": 289.7
+      },
+      {
+        "id": "case-34",
+        "sha256": "6a8e85cbbfece578fa6a4cffeb75e68655dfe912f1da9330504f8be0373bc2e5",
+        "scenario": "wrong_day",
+        "status": "review",
+        "codes": [
+          "DATE_MISMATCH",
+          "EVIDENCE_CONFLICT"
+        ],
+        "ms": 336.1
+      },
+      {
+        "id": "case-35",
+        "sha256": "d1b3fa7244c54ec2d7ce7f08df5bca82423f6718397c4d4c36d437634e4c5696",
+        "scenario": "duplicate",
+        "status": "review",
+        "codes": [
+          "DUPLICATE_CONFIRMED"
+        ],
+        "ms": 332.5
+      }
+    ]
+  },
+  "recorded_headers": false,
+  "extraction": {
+    "methods": {
+      "ocr": {
+        "n": 32,
+        "first_ms": 331,
+        "p50_ms": 225.5,
+        "p95_ms": 331,
+        "failures": 0,
+        "retries": 0,
+        "merchant": [
+          32,
+          32
+        ],
+        "transaction_date": [
+          32,
+          32
+        ],
+        "receipt_number": [
+          30,
+          32
+        ],
+        "currency": [
+          30,
+          30
+        ],
+        "total_minor": [
+          30,
+          30
+        ],
+        "abstain": [
+          2,
+          2
+        ],
+        "wrong_total": 0
+      },
+      "text": {
+        "n": 32,
+        "first_ms": 8651,
+        "p50_ms": 2369.5,
+        "p95_ms": 2541,
+        "failures": 0,
+        "retries": 0,
+        "merchant": [
+          32,
+          32
+        ],
+        "transaction_date": [
+          27,
+          32
+        ],
+        "receipt_number": [
+          31,
+          32
+        ],
+        "currency": [
+          30,
+          30
+        ],
+        "total_minor": [
+          30,
+          30
+        ],
+        "abstain": [
+          1,
+          2
+        ],
+        "wrong_total": 1
+      },
+      "vision": {
+        "n": 32,
+        "first_ms": 9636,
+        "p50_ms": 1927.0,
+        "p95_ms": 2067,
+        "failures": 0,
+        "retries": 0,
+        "merchant": [
+          32,
+          32
+        ],
+        "transaction_date": [
+          22,
+          32
+        ],
+        "receipt_number": [
+          32,
+          32
+        ],
+        "currency": [
+          30,
+          30
+        ],
+        "total_minor": [
+          30,
+          30
+        ],
+        "abstain": [
+          0,
+          2
+        ],
+        "wrong_total": 2
+      }
+    },
+    "images": 32,
+    "exact_headers": {
+      "ocr": 30,
+      "text": 25,
+      "vision": 21
+    },
+    "items": {
+      "tp": 73,
+      "fp": 1,
+      "fn": 9,
+      "precision": 0.9864864864864865,
+      "recall": 0.8902439024390244,
+      "f1": 0.9358974358974359,
+      "errors": [
+        {
+          "file": "R021-low_res.png",
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "file": "R022-blur.png",
+          "fp": 0,
+          "fn": 2
+        },
+        {
+          "file": "R056-low_res.png",
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "file": "R057-blur.png",
+          "fp": 0,
+          "fn": 2
+        },
+        {
+          "file": "R060-jpeg.png",
+          "fp": 1,
+          "fn": 1
+        }
+      ]
+    }
+  },
+  "citations": {
+    "returned": 210,
+    "matched_source": 210,
+    "labeled_relevant": 72
+  },
+  "peak_mib": 370.8
+}

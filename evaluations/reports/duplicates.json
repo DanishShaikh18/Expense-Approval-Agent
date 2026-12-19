@@ -1,0 +1,22 @@
+{
+  "development": {
+    "tp": 70,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5530,
+    "exact": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "errors": []
+  },
+  "held_out": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "tn": 1422,
+    "exact": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "errors": []
+  }
+}

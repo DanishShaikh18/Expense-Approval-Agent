@@ -1,0 +1,70 @@
+literal	ALL-01	What business purpose do I document?
+literal	ALL-02	Is an itemized receipt required?
+literal	ALL-03	Personal spending by family members
+literal	ALL-04	Corporate card reimbursement
+literal	ALL-05	Who verifies manager exceptions?
+literal	ALL-06	Foreign currency conversion
+literal	ALL-07	Submission deadline in calendar days
+literal	ALL-08	Split purchases to avoid limits
+literal	MEALS-01	Meal allowance per attendee
+literal	MEALS-02	Can I expense beer and wine?
+literal	MEALS-03	Guest list for group meals
+literal	MEALS-04	What percent gratuity is allowed?
+literal	HOTEL-01	Accommodation limit per night
+literal	HOTEL-02	What dates are needed on a hotel folio?
+literal	HOTEL-03	Can I expense the minibar?
+literal	AIRFARE-01	Flight ticket limit
+literal	AIRFARE-02	Is premium economy standard?
+literal	AIRFARE-03	Ticket confirmation and itinerary
+literal	TRANSPORT-01	Taxi fare and toll limits
+literal	TRANSPORT-02	Commuting to the workplace
+literal	TRANSPORT-03	Pickup and destination records
+literal	SOFTWARE-01	Software subscription limits
+literal	SOFTWARE-02	IT security approval for software
+literal	SOFTWARE-03	Subscriptions on personal accounts
+literal	TRAINING-01	Workshop registration limit
+literal	TRAINING-02	Learning authorization before enrollment
+literal	SUPPLIES-01	Office supplies allowance
+literal	SUPPLIES-02	Durable hardware procurement
+literal	EVENTS-01	Convention admission limit
+literal	EVENTS-02	Do conferences need an agenda?
+literal	EVENTS-03	Sightseeing excursions
+paraphrase	ALL-01	How do I explain why this helped our company?
+paraphrase	ALL-02	I lost the bill but have a bank transaction screenshot
+paraphrase	ALL-03	My spouse came along on the trip
+paraphrase	ALL-04	The vendor returned my money after I filed
+paraphrase	ALL-05	My boss said yes over chat. Is that enough?
+paraphrase	ALL-06	I paid in euros abroad
+paraphrase	ALL-07	How long after buying something can I file?
+paraphrase	ALL-08	I put half the charge on each of two invoices
+paraphrase	MEALS-01	How much can each diner spend at lunch?
+paraphrase	MEALS-02	Are cocktails covered at a client dinner?
+paraphrase	MEALS-03	Do I need to say who joined me for lunch?
+paraphrase	MEALS-04	Can I leave the waiter a quarter of the bill?
+paraphrase	HOTEL-01	How expensive can my overnight stay be?
+paraphrase	HOTEL-02	What paperwork proves where I stayed?
+paraphrase	HOTEL-03	Can I charge a massage to my room?
+paraphrase	AIRFARE-01	What is the maximum I can spend to fly?
+paraphrase	AIRFARE-02	May I upgrade my seat on the plane?
+paraphrase	AIRFARE-03	Do I need to show who flew and where?
+paraphrase	TRANSPORT-01	How much can I spend on an Uber?
+paraphrase	TRANSPORT-02	Is the daily drive to the office covered?
+paraphrase	TRANSPORT-03	What locations should I log after a cab ride?
+paraphrase	SOFTWARE-01	How much can I pay for a SaaS license?
+paraphrase	SOFTWARE-02	Who needs to sign off on a new cloud tool?
+paraphrase	SOFTWARE-03	Can I use my own Gmail for a paid app?
+paraphrase	TRAINING-01	What can I spend on a coding class?
+paraphrase	TRAINING-02	Should my boss agree before I sign up to study?
+paraphrase	SUPPLIES-01	Can I get the cost of pens and printer paper back?
+paraphrase	SUPPLIES-02	I want to buy a laptop for work
+paraphrase	EVENTS-01	How much may I pay to enter a trade fair?
+paraphrase	EVENTS-02	What proof do I send for attending an expo?
+paraphrase	EVENTS-03	Is the optional tour after the convention covered?
+multi	MEALS-01 MEALS-04	Meal limit and allowed tip percentage
+multi	HOTEL-01 HOTEL-02	Hotel nightly rate and invoice requirements
+multi	AIRFARE-02 AIRFARE-03	What class can I fly and what proof of travel is needed?
+multi	ALL-02 ALL-07	Receipt requirements and filing deadline
+multi	SOFTWARE-02 SOFTWARE-03	Can IT authorize a subscription on my personal email?
+multi	TRANSPORT-01 TRANSPORT-03	Taxi fare cap and route documentation
+multi	EVENTS-01 EVENTS-02	Conference registration cost and supporting documents
+multi	TRAINING-01 TRAINING-02	Course price ceiling and who authorizes it

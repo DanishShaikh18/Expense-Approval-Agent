@@ -1,0 +1,257 @@
+{
+  "version": "us-v1",
+  "start": "2025-01-01",
+  "end": "2026-07-01",
+  "rules": [
+    {
+      "id": "MEALS-01",
+      "category": "meals",
+      "title": "Meal allowance",
+      "text": "Business dining including tax and gratuity is limited to {limit} per attendee. Higher amounts require Finance review.",
+      "limit": 6000,
+      "unit": "attendees"
+    },
+    {
+      "id": "TRANSPORT-01",
+      "category": "transport",
+      "title": "Ground transportation",
+      "text": "Taxi, ride share or rail fare including tolls is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 15000,
+      "unit": "transaction"
+    },
+    {
+      "id": "HOTEL-01",
+      "category": "hotel",
+      "title": "Accommodation",
+      "text": "Lodging including room taxes is limited to {limit} per night. Higher amounts require Finance review.",
+      "limit": 25000,
+      "unit": "nights"
+    },
+    {
+      "id": "AIRFARE-01",
+      "category": "airfare",
+      "title": "Flight ticket",
+      "text": "Air travel including seat fees is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 85000,
+      "unit": "transaction"
+    },
+    {
+      "id": "SUPPLIES-01",
+      "category": "supplies",
+      "title": "Office supplies",
+      "text": "Stationery and consumables is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 20000,
+      "unit": "transaction"
+    },
+    {
+      "id": "SOFTWARE-01",
+      "category": "software",
+      "title": "Software subscriptions",
+      "text": "Licenses and online services is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 30000,
+      "unit": "transaction"
+    },
+    {
+      "id": "TRAINING-01",
+      "category": "training",
+      "title": "Professional training",
+      "text": "Course or workshop registration is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 75000,
+      "unit": "transaction"
+    },
+    {
+      "id": "EVENTS-01",
+      "category": "events",
+      "title": "Conference attendance",
+      "text": "Trade show or convention admission is limited to {limit} per transaction. Higher amounts require Finance review.",
+      "limit": 100000,
+      "unit": "transaction"
+    },
+    {
+      "id": "ALL-01",
+      "category": "all",
+      "title": "Business purpose",
+      "text": "Document the business reason and the project or client served.",
+      "fact": "business_purpose",
+      "action": "review"
+    },
+    {
+      "id": "ALL-02",
+      "category": "all",
+      "title": "Itemized evidence",
+      "text": "Every claim needs a readable itemized receipt with merchant, transaction date, currency and amount. A card statement alone is insufficient.",
+      "fact": "itemized",
+      "action": "review"
+    },
+    {
+      "id": "ALL-03",
+      "category": "all",
+      "title": "Personal spending",
+      "text": "Exclude personal purchases and costs of accompanying family members.",
+      "fact": "personal",
+      "action": "exclude"
+    },
+    {
+      "id": "ALL-04",
+      "category": "all",
+      "title": "Prior payment",
+      "text": "Do not claim amounts already refunded, paid on a corporate card or reimbursed by another party.",
+      "fact": "already_paid",
+      "action": "exclude"
+    },
+    {
+      "id": "ALL-05",
+      "category": "all",
+      "title": "Manager exceptions",
+      "text": "Route claimed exceptions to Finance for independent verification. A note from an employee does not authorize an override.",
+      "fact": "exception",
+      "action": "review"
+    },
+    {
+      "id": "ALL-06",
+      "category": "all",
+      "title": "Foreign currency",
+      "text": "The US program processes USD only. Send other currencies to Finance for documented conversion.",
+      "fact": "currency",
+      "action": "review"
+    },
+    {
+      "id": "ALL-07",
+      "category": "all",
+      "title": "Submission deadline",
+      "text": "Submit within {threshold} calendar days of purchase. Late submissions need review. Future purchases cannot be submitted.",
+      "fact": "deadline",
+      "action": "review",
+      "threshold": 30
+    },
+    {
+      "id": "ALL-08",
+      "category": "all",
+      "title": "Split purchases",
+      "text": "Send suspected attempts to divide one purchase to avoid limits for review.",
+      "fact": "split",
+      "action": "review"
+    },
+    {
+      "id": "MEALS-02",
+      "category": "meals",
+      "title": "Alcohol",
+      "text": "Exclude beer, wine and spirits even when entertaining customers.",
+      "fact": "alcohol",
+      "action": "exclude"
+    },
+    {
+      "id": "MEALS-03",
+      "category": "meals",
+      "title": "Guest list",
+      "text": "List attendees and their business affiliations for group meals.",
+      "fact": "guest_list",
+      "action": "review"
+    },
+    {
+      "id": "MEALS-04",
+      "category": "meals",
+      "title": "Gratuity",
+      "text": "Tips above {threshold} percent of the pre-tax subtotal require review.",
+      "fact": "tip",
+      "action": "review",
+      "threshold": 20
+    },
+    {
+      "id": "TRANSPORT-02",
+      "category": "transport",
+      "title": "Commuting",
+      "text": "Exclude ordinary travel between home and the regular workplace.",
+      "fact": "commute",
+      "action": "exclude"
+    },
+    {
+      "id": "TRANSPORT-03",
+      "category": "transport",
+      "title": "Trip record",
+      "text": "Record pickup and destination for business rides.",
+      "fact": "route",
+      "action": "review"
+    },
+    {
+      "id": "HOTEL-02",
+      "category": "hotel",
+      "title": "Hotel folio",
+      "text": "Provide an itemized hotel invoice with arrival and departure dates.",
+      "fact": "folio",
+      "action": "review"
+    },
+    {
+      "id": "HOTEL-03",
+      "category": "hotel",
+      "title": "Room extras",
+      "text": "Exclude minibar purchases, pay TV and spa treatments.",
+      "fact": "extras",
+      "action": "exclude"
+    },
+    {
+      "id": "AIRFARE-02",
+      "category": "airfare",
+      "title": "Cabin class",
+      "text": "Economy is standard. Premium economy, business and first class require review.",
+      "fact": "upgrade",
+      "action": "review"
+    },
+    {
+      "id": "AIRFARE-03",
+      "category": "airfare",
+      "title": "Itinerary",
+      "text": "Attach the passenger name, itinerary and ticket confirmation.",
+      "fact": "itinerary",
+      "action": "review"
+    },
+    {
+      "id": "SUPPLIES-02",
+      "category": "supplies",
+      "title": "Equipment",
+      "text": "Route durable hardware and capital assets through procurement.",
+      "fact": "asset",
+      "action": "review"
+    },
+    {
+      "id": "SOFTWARE-02",
+      "category": "software",
+      "title": "IT approval",
+      "text": "Verify IT security approval before reimbursing a new software service.",
+      "fact": "it_approved",
+      "action": "review"
+    },
+    {
+      "id": "SOFTWARE-03",
+      "category": "software",
+      "title": "Personal accounts",
+      "text": "Exclude subscriptions registered to a private email account.",
+      "fact": "private_account",
+      "action": "exclude"
+    },
+    {
+      "id": "TRAINING-02",
+      "category": "training",
+      "title": "Learning authorization",
+      "text": "Verify supervisor approval before course enrollment.",
+      "fact": "training_approved",
+      "action": "review"
+    },
+    {
+      "id": "EVENTS-02",
+      "category": "events",
+      "title": "Conference agenda",
+      "text": "Attach the published program and registration confirmation.",
+      "fact": "agenda",
+      "action": "review"
+    },
+    {
+      "id": "EVENTS-03",
+      "category": "events",
+      "title": "Leisure activities",
+      "text": "Exclude recreational excursions and sightseeing add-ons.",
+      "fact": "leisure",
+      "action": "exclude"
+    }
+  ]
+}

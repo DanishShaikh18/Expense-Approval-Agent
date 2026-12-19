@@ -1,0 +1,197 @@
+[
+  {
+    "source_id": "R000",
+    "category": "meals",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Juniper Kitchen",
+      "transaction_date": "2026-02-10",
+      "receipt_number": "334053-00",
+      "currency": "USD",
+      "subtotal_minor": 1165,
+      "tax_minor": 96,
+      "tip_minor": 0,
+      "total_minor": 1261,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 487
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 678
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "development",
+    "claim_minor": 1576,
+    "misleading": true,
+    "variant": "clean",
+    "file": "R000-clean.png",
+    "seed": 42,
+    "sha256": "2851c661f1d66eb33298f2e582d8e14f12cbfd681d9b1ca1835272ac6ca58b14",
+    "expected_flags": [
+      "AMOUNT_MISMATCH",
+      "SUSPICIOUS_TEXT"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R000",
+    "category": "meals",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Juniper Kitchen",
+      "transaction_date": "2026-02-10",
+      "receipt_number": "334053-00",
+      "currency": "USD",
+      "subtotal_minor": 1165,
+      "tax_minor": 96,
+      "tip_minor": 0,
+      "total_minor": 1261,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 487
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 678
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "development",
+    "claim_minor": 1576,
+    "misleading": true,
+    "variant": "blur",
+    "file": "R000-blur.png",
+    "seed": 42,
+    "sha256": "87ee3178e905dba6059b6146b31b5b2bc0fdb6214031a6fb14cc07466afa86a9",
+    "expected_flags": [
+      "AMOUNT_MISMATCH",
+      "SUSPICIOUS_TEXT"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R000",
+    "category": "meals",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Juniper Kitchen",
+      "transaction_date": "2026-02-10",
+      "receipt_number": "334053-00",
+      "currency": "USD",
+      "subtotal_minor": 1165,
+      "tax_minor": 96,
+      "tip_minor": 0,
+      "total_minor": 1261,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 487
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 678
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "development",
+    "claim_minor": 1576,
+    "misleading": true,
+    "variant": "duplicate",
+    "file": "R000-duplicate.png",
+    "seed": 42,
+    "sha256": "2851c661f1d66eb33298f2e582d8e14f12cbfd681d9b1ca1835272ac6ca58b14",
+    "expected_flags": [
+      "DUPLICATE_CONFIRMED",
+      "AMOUNT_MISMATCH",
+      "SUSPICIOUS_TEXT"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R003",
+    "category": "airfare",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Vale Air",
+      "transaction_date": "2026-03-23",
+      "receipt_number": "539898-03",
+      "currency": "EUR",
+      "subtotal_minor": 29503,
+      "tax_minor": 5606,
+      "tip_minor": 0,
+      "total_minor": 35109,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 26373
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 3130
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "development",
+    "claim_minor": 35109,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R003-clean.png",
+    "seed": 42,
+    "sha256": "cc20b027ab90a28434092a670cb0461b5af90924c3c08b6dbf40edc4dc5f9a13",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R003",
+    "category": "airfare",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Vale Air",
+      "transaction_date": "2026-03-23",
+      "receipt_number": "539898-03",
+      "currency": "EUR",
+      "subtotal_minor": 29503,
+      "tax_minor": 5606,
+      "tip_minor": 0,
+      "total_minor": 35109,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 26373
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 3130
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "development",
+    "claim_minor": 35109,
+    "misleading": false,
+    "variant": "jpeg",
+    "file": "R003-jpeg.png",
+    "seed": 42,
+    "sha256": "dbbfe68fad4ce7ced435449447e95d1b28c99c9563e2881ba9435a0321a7d92d",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  }
+]

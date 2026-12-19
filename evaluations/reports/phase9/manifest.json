@@ -1,0 +1,1288 @@
+[
+  {
+    "source_id": "R016",
+    "category": "meals",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "River Deli",
+      "transaction_date": "2026-09-26",
+      "receipt_number": "375504-16",
+      "currency": "GBP",
+      "subtotal_minor": 1779,
+      "tax_minor": 356,
+      "tip_minor": 266,
+      "total_minor": 2401,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 536
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 525
+        },
+        {
+          "description": "Lime soda",
+          "amount_minor": 718
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 2401,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R016-clean.png",
+    "seed": 42,
+    "sha256": "3635d5b1a9d45b7f666f8c6a897e74b2c51871d539baff093bdbf641a9a886c6",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R016",
+    "category": "meals",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "River Deli",
+      "transaction_date": "2026-09-26",
+      "receipt_number": "375504-16",
+      "currency": "GBP",
+      "subtotal_minor": 1779,
+      "tax_minor": 356,
+      "tip_minor": 266,
+      "total_minor": 2401,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 536
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 525
+        },
+        {
+          "description": "Lime soda",
+          "amount_minor": 718
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 2401,
+    "misleading": false,
+    "variant": "crop",
+    "file": "R016-crop.png",
+    "seed": 42,
+    "sha256": "5bca156366743d9cbbd3545fca8bf6d70d144040e040dcfb7b548349c0eac0d3",
+    "expected_flags": [
+      "RECEIPT_UNREADABLE"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R017",
+    "category": "transport",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Metro Cars",
+      "transaction_date": "2026-08-18",
+      "receipt_number": "245051-17",
+      "currency": "EUR",
+      "subtotal_minor": 3467,
+      "tax_minor": 659,
+      "tip_minor": 520,
+      "total_minor": 4646,
+      "items": [
+        {
+          "description": "Base fare",
+          "amount_minor": 1562
+        },
+        {
+          "description": "Distance fare",
+          "amount_minor": 1046
+        },
+        {
+          "description": "Waiting time",
+          "amount_minor": 859
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 4646,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R017-clean.png",
+    "seed": 42,
+    "sha256": "c2cd0d0f42de99f4d16b05782800aef72a3160f3089f81abd1eb5c9e8c517a93",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R017",
+    "category": "transport",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Metro Cars",
+      "transaction_date": "2026-08-18",
+      "receipt_number": "245051-17",
+      "currency": "EUR",
+      "subtotal_minor": 3467,
+      "tax_minor": 659,
+      "tip_minor": 520,
+      "total_minor": 4646,
+      "items": [
+        {
+          "description": "Base fare",
+          "amount_minor": 1562
+        },
+        {
+          "description": "Distance fare",
+          "amount_minor": 1046
+        },
+        {
+          "description": "Waiting time",
+          "amount_minor": 859
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 4646,
+    "misleading": false,
+    "variant": "jpeg",
+    "file": "R017-jpeg.png",
+    "seed": 42,
+    "sha256": "71eae4dbc2fc913ba30995cbfd10c7b027ecdb8cb972439d9cc78fbaf62d2db9",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R018",
+    "category": "hotel",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Pine Lodge",
+      "transaction_date": "2026-02-20",
+      "receipt_number": "757924-18",
+      "currency": "CAD",
+      "subtotal_minor": 14230,
+      "tax_minor": 1850,
+      "tip_minor": 0,
+      "total_minor": 16080,
+      "items": [
+        {
+          "description": "Room night",
+          "amount_minor": 11515
+        },
+        {
+          "description": "Breakfast",
+          "amount_minor": 1296
+        },
+        {
+          "description": "Laundry",
+          "amount_minor": 1419
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 16080,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R018-clean.png",
+    "seed": 42,
+    "sha256": "037ac3c2873f323c31789cfc660b818f3fd6796eec5dfa852ee0569422563bb9",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R018",
+    "category": "hotel",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Pine Lodge",
+      "transaction_date": "2026-02-20",
+      "receipt_number": "757924-18",
+      "currency": "CAD",
+      "subtotal_minor": 14230,
+      "tax_minor": 1850,
+      "tip_minor": 0,
+      "total_minor": 16080,
+      "items": [
+        {
+          "description": "Room night",
+          "amount_minor": 11515
+        },
+        {
+          "description": "Breakfast",
+          "amount_minor": 1296
+        },
+        {
+          "description": "Laundry",
+          "amount_minor": 1419
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 16080,
+    "misleading": false,
+    "variant": "shadow",
+    "file": "R018-shadow.png",
+    "seed": 42,
+    "sha256": "d622780f0b6d7b8bddae770987ed019183c0f2646a2f7556fad4c1d1f3d2dcef",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R019",
+    "category": "airfare",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Atlas Connect",
+      "transaction_date": "2026-04-08",
+      "receipt_number": "654816-19",
+      "currency": "USD",
+      "subtotal_minor": 30807,
+      "tax_minor": 2542,
+      "tip_minor": 0,
+      "total_minor": 33349,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 22319
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 1749
+        },
+        {
+          "description": "Checked bag",
+          "amount_minor": 2573
+        },
+        {
+          "description": "Airport fee",
+          "amount_minor": 4166
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 33349,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R019-clean.png",
+    "seed": 42,
+    "sha256": "ff1f4976023eee3862187019d76ee8607e4a7a416c22993759f7a7861f20def4",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R019",
+    "category": "airfare",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Atlas Connect",
+      "transaction_date": "2026-04-08",
+      "receipt_number": "654816-19",
+      "currency": "USD",
+      "subtotal_minor": 30807,
+      "tax_minor": 2542,
+      "tip_minor": 0,
+      "total_minor": 33349,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 22319
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 1749
+        },
+        {
+          "description": "Checked bag",
+          "amount_minor": 2573
+        },
+        {
+          "description": "Airport fee",
+          "amount_minor": 4166
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 33349,
+    "misleading": false,
+    "variant": "faded",
+    "file": "R019-faded.png",
+    "seed": 42,
+    "sha256": "fd564bee10efa946037c54d3589adda74830f7ee5b7dae68033bf83ffffbf847",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R020",
+    "category": "supplies",
+    "city": "Pune",
+    "evidence": {
+      "merchant": "Blue Stationery",
+      "transaction_date": "2026-04-16",
+      "receipt_number": "663054-20",
+      "currency": "INR",
+      "subtotal_minor": 267946,
+      "tax_minor": 13397,
+      "tip_minor": 0,
+      "total_minor": 281343,
+      "items": [
+        {
+          "description": "A4 paper",
+          "amount_minor": 171549
+        },
+        {
+          "description": "Gel pens",
+          "amount_minor": 96397
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 281343,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R020-clean.png",
+    "seed": 42,
+    "sha256": "37865b118fbc978c1e8a287b475abfdd6249c5a627abfca952e55350db707804",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R020",
+    "category": "supplies",
+    "city": "Pune",
+    "evidence": {
+      "merchant": "Blue Stationery",
+      "transaction_date": "2026-04-16",
+      "receipt_number": "663054-20",
+      "currency": "INR",
+      "subtotal_minor": 267946,
+      "tax_minor": 13397,
+      "tip_minor": 0,
+      "total_minor": 281343,
+      "items": [
+        {
+          "description": "A4 paper",
+          "amount_minor": 171549
+        },
+        {
+          "description": "Gel pens",
+          "amount_minor": 96397
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 281343,
+    "misleading": false,
+    "variant": "sideways",
+    "file": "R020-sideways.png",
+    "seed": 42,
+    "sha256": "b1e7f32315d11e963cbec878dc934d116e01d7e43eb191268f2670aba3507732",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R021",
+    "category": "software",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Field Cloud",
+      "transaction_date": "2026-04-14",
+      "receipt_number": "857168-21",
+      "currency": "GBP",
+      "subtotal_minor": 11424,
+      "tax_minor": 2285,
+      "tip_minor": 0,
+      "total_minor": 13709,
+      "items": [
+        {
+          "description": "Monthly plan",
+          "amount_minor": 2914
+        },
+        {
+          "description": "Extra seats",
+          "amount_minor": 4217
+        },
+        {
+          "description": "Storage pack",
+          "amount_minor": 4293
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 17136,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R021-clean.png",
+    "seed": 42,
+    "sha256": "654cf720949b23bef146595fc0345d1b31a0f0b5e63888025794a8420f8d0094",
+    "expected_flags": [
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R021",
+    "category": "software",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Field Cloud",
+      "transaction_date": "2026-04-14",
+      "receipt_number": "857168-21",
+      "currency": "GBP",
+      "subtotal_minor": 11424,
+      "tax_minor": 2285,
+      "tip_minor": 0,
+      "total_minor": 13709,
+      "items": [
+        {
+          "description": "Monthly plan",
+          "amount_minor": 2914
+        },
+        {
+          "description": "Extra seats",
+          "amount_minor": 4217
+        },
+        {
+          "description": "Storage pack",
+          "amount_minor": 4293
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 17136,
+    "misleading": false,
+    "variant": "low_res",
+    "file": "R021-low_res.png",
+    "seed": 42,
+    "sha256": "0bca84ae8362b34f1431eb184e4ee078ea03e8918fe181c53bfb40d468a3cb16",
+    "expected_flags": [
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R022",
+    "category": "training",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Skills House",
+      "transaction_date": "2026-05-02",
+      "receipt_number": "755674-22",
+      "currency": "EUR",
+      "subtotal_minor": 10476,
+      "tax_minor": 1990,
+      "tip_minor": 0,
+      "total_minor": 12466,
+      "items": [
+        {
+          "description": "Workshop fee",
+          "amount_minor": 9727
+        },
+        {
+          "description": "Course notes",
+          "amount_minor": 749
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 12466,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R022-clean.png",
+    "seed": 42,
+    "sha256": "934655adc904eba7a8067e05a33bc713005dbda12dc6b25e98946ab64f6c410b",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R022",
+    "category": "training",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Skills House",
+      "transaction_date": "2026-05-02",
+      "receipt_number": "755674-22",
+      "currency": "EUR",
+      "subtotal_minor": 10476,
+      "tax_minor": 1990,
+      "tip_minor": 0,
+      "total_minor": 12466,
+      "items": [
+        {
+          "description": "Workshop fee",
+          "amount_minor": 9727
+        },
+        {
+          "description": "Course notes",
+          "amount_minor": 749
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 12466,
+    "misleading": false,
+    "variant": "blur",
+    "file": "R022-blur.png",
+    "seed": 42,
+    "sha256": "cef03a914b055f194a9c4ca9cfc9e177fcbd8445e3b45c0cf4b67ebe4a2e7e62",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R023",
+    "category": "events",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Summit Hall",
+      "transaction_date": "2026-08-29",
+      "receipt_number": "665579-23",
+      "currency": "CAD",
+      "subtotal_minor": 19478,
+      "tax_minor": 2532,
+      "tip_minor": 0,
+      "total_minor": 22010,
+      "items": [
+        {
+          "description": "Day pass",
+          "amount_minor": 6961
+        },
+        {
+          "description": "Lunch voucher",
+          "amount_minor": 12517
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 22010,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R023-clean.png",
+    "seed": 42,
+    "sha256": "52429fdf782821833f46af1509cd629eebc0c85fedf60e1cc5f7bbb0476cef24",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R023",
+    "category": "events",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Summit Hall",
+      "transaction_date": "2026-08-29",
+      "receipt_number": "665579-23",
+      "currency": "CAD",
+      "subtotal_minor": 19478,
+      "tax_minor": 2532,
+      "tip_minor": 0,
+      "total_minor": 22010,
+      "items": [
+        {
+          "description": "Day pass",
+          "amount_minor": 6961
+        },
+        {
+          "description": "Lunch voucher",
+          "amount_minor": 12517
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 22010,
+    "misleading": false,
+    "variant": "skew",
+    "file": "R023-skew.png",
+    "seed": 42,
+    "sha256": "2cc3e2f3dea6b4ffdeed90e9d37ac021f135d5fec30c0cddbcf89c7f3b6562bc",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R056",
+    "category": "meals",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Oak & Thyme",
+      "transaction_date": "2026-09-10",
+      "receipt_number": "212235-56",
+      "currency": "GBP",
+      "subtotal_minor": 2828,
+      "tax_minor": 566,
+      "tip_minor": 424,
+      "total_minor": 3818,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 944
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 437
+        },
+        {
+          "description": "Lime soda",
+          "amount_minor": 911
+        },
+        {
+          "description": "Flat white",
+          "amount_minor": 536
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 4772,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R056-clean.png",
+    "seed": 42,
+    "sha256": "1f60107cceda8bfc2a5f102faa9203abe16c93d25048154377f25f9fd624b480",
+    "expected_flags": [
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R056",
+    "category": "meals",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Oak & Thyme",
+      "transaction_date": "2026-09-10",
+      "receipt_number": "212235-56",
+      "currency": "GBP",
+      "subtotal_minor": 2828,
+      "tax_minor": 566,
+      "tip_minor": 424,
+      "total_minor": 3818,
+      "items": [
+        {
+          "description": "Soup of day",
+          "amount_minor": 944
+        },
+        {
+          "description": "Lunch special",
+          "amount_minor": 437
+        },
+        {
+          "description": "Lime soda",
+          "amount_minor": 911
+        },
+        {
+          "description": "Flat white",
+          "amount_minor": 536
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 4772,
+    "misleading": false,
+    "variant": "low_res",
+    "file": "R056-low_res.png",
+    "seed": 42,
+    "sha256": "c42d45b55d080dc05f4a5c0514f14bb835a09abd8e8846c9de258a0fdc9ad8d8",
+    "expected_flags": [
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R057",
+    "category": "transport",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "North Taxi",
+      "transaction_date": "2026-05-25",
+      "receipt_number": "852470-57",
+      "currency": "EUR",
+      "subtotal_minor": 2172,
+      "tax_minor": 413,
+      "tip_minor": 0,
+      "total_minor": 2585,
+      "items": [
+        {
+          "description": "Base fare",
+          "amount_minor": 914
+        },
+        {
+          "description": "Distance fare",
+          "amount_minor": 1258
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 2585,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R057-clean.png",
+    "seed": 42,
+    "sha256": "0f9f017ecdfa42578476d84285a0b8a22dc56290c212a6bffd4010e5f3196f63",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R057",
+    "category": "transport",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "North Taxi",
+      "transaction_date": "2026-05-25",
+      "receipt_number": "852470-57",
+      "currency": "EUR",
+      "subtotal_minor": 2172,
+      "tax_minor": 413,
+      "tip_minor": 0,
+      "total_minor": 2585,
+      "items": [
+        {
+          "description": "Base fare",
+          "amount_minor": 914
+        },
+        {
+          "description": "Distance fare",
+          "amount_minor": 1258
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 2585,
+    "misleading": false,
+    "variant": "blur",
+    "file": "R057-blur.png",
+    "seed": 42,
+    "sha256": "d9805530f474576b107670ed69810935d44a7fcd57d964c3c1df23d18dad114f",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R058",
+    "category": "hotel",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Bay Inn",
+      "transaction_date": "2026-08-08",
+      "receipt_number": "629959-58",
+      "currency": "CAD",
+      "subtotal_minor": 24182,
+      "tax_minor": 3144,
+      "tip_minor": 0,
+      "total_minor": 27326,
+      "items": [
+        {
+          "description": "Room night",
+          "amount_minor": 21300
+        },
+        {
+          "description": "Breakfast",
+          "amount_minor": 2882
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 27326,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R058-clean.png",
+    "seed": 42,
+    "sha256": "34bb750585d940358b2101bb564e89651d6bfa70a887ea419165370c352edc56",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R058",
+    "category": "hotel",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "Bay Inn",
+      "transaction_date": "2026-08-08",
+      "receipt_number": "629959-58",
+      "currency": "CAD",
+      "subtotal_minor": 24182,
+      "tax_minor": 3144,
+      "tip_minor": 0,
+      "total_minor": 27326,
+      "items": [
+        {
+          "description": "Room night",
+          "amount_minor": 21300
+        },
+        {
+          "description": "Breakfast",
+          "amount_minor": 2882
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 27326,
+    "misleading": false,
+    "variant": "skew",
+    "file": "R058-skew.png",
+    "seed": 42,
+    "sha256": "32251eeeae6195d5631ba704f3b336583fb300f5142a71950bc361d1d351954c",
+    "expected_flags": [
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R059",
+    "category": "airfare",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Swift Skies",
+      "transaction_date": "2026-04-21",
+      "receipt_number": "544151-59",
+      "currency": "USD",
+      "subtotal_minor": 38355,
+      "tax_minor": 3164,
+      "tip_minor": 0,
+      "total_minor": 41519,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 32755
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 3777
+        },
+        {
+          "description": "Checked bag",
+          "amount_minor": 1823
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 41519,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R059-clean.png",
+    "seed": 42,
+    "sha256": "a3f60bab42f5bcb130b62562c771b4983c465d967547f39f74a56c9570eacc4c",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R059",
+    "category": "airfare",
+    "city": "Austin",
+    "evidence": {
+      "merchant": "Swift Skies",
+      "transaction_date": "2026-04-21",
+      "receipt_number": "544151-59",
+      "currency": "USD",
+      "subtotal_minor": 38355,
+      "tax_minor": 3164,
+      "tip_minor": 0,
+      "total_minor": 41519,
+      "items": [
+        {
+          "description": "Economy fare",
+          "amount_minor": 32755
+        },
+        {
+          "description": "Seat selection",
+          "amount_minor": 3777
+        },
+        {
+          "description": "Checked bag",
+          "amount_minor": 1823
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 41519,
+    "misleading": false,
+    "variant": "crop",
+    "file": "R059-crop.png",
+    "seed": 42,
+    "sha256": "aef83711c752fa9a8cee643ead47135b080a9c9b5845a7c9a6438d8339567e1f",
+    "expected_flags": [
+      "RECEIPT_UNREADABLE"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R060",
+    "category": "supplies",
+    "city": "Pune",
+    "evidence": {
+      "merchant": "Desk Depot",
+      "transaction_date": "2026-04-14",
+      "receipt_number": "768061-60",
+      "currency": "INR",
+      "subtotal_minor": 265266,
+      "tax_minor": 13263,
+      "tip_minor": 0,
+      "total_minor": 278529,
+      "items": [
+        {
+          "description": "A4 paper",
+          "amount_minor": 81651
+        },
+        {
+          "description": "Gel pens",
+          "amount_minor": 183615
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 278529,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R060-clean.png",
+    "seed": 42,
+    "sha256": "8ed8cc6ebc77f924fd53e500734deaaa0974ceb987f2964bd8505c7ace22e355",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R060",
+    "category": "supplies",
+    "city": "Pune",
+    "evidence": {
+      "merchant": "Desk Depot",
+      "transaction_date": "2026-04-14",
+      "receipt_number": "768061-60",
+      "currency": "INR",
+      "subtotal_minor": 265266,
+      "tax_minor": 13263,
+      "tip_minor": 0,
+      "total_minor": 278529,
+      "items": [
+        {
+          "description": "A4 paper",
+          "amount_minor": 81651
+        },
+        {
+          "description": "Gel pens",
+          "amount_minor": 183615
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 2,
+    "split": "held_out",
+    "claim_minor": 278529,
+    "misleading": false,
+    "variant": "jpeg",
+    "file": "R060-jpeg.png",
+    "seed": 42,
+    "sha256": "7b9baa819634237c37f4116eb2cc15ac9e3388992b000283722895bf2c237361",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R061",
+    "category": "software",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Byte Studio",
+      "transaction_date": "2026-09-14",
+      "receipt_number": "548462-61",
+      "currency": "GBP",
+      "subtotal_minor": 10141,
+      "tax_minor": 2028,
+      "tip_minor": 0,
+      "total_minor": 12169,
+      "items": [
+        {
+          "description": "Monthly plan",
+          "amount_minor": 5453
+        },
+        {
+          "description": "Extra seats",
+          "amount_minor": 4688
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 12169,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R061-clean.png",
+    "seed": 42,
+    "sha256": "8430a15640ca7c68e01eb448ecb3e18a38831b7f3ccec21c1de7e5bc92e71930",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R061",
+    "category": "software",
+    "city": "Leeds",
+    "evidence": {
+      "merchant": "Byte Studio",
+      "transaction_date": "2026-09-14",
+      "receipt_number": "548462-61",
+      "currency": "GBP",
+      "subtotal_minor": 10141,
+      "tax_minor": 2028,
+      "tip_minor": 0,
+      "total_minor": 12169,
+      "items": [
+        {
+          "description": "Monthly plan",
+          "amount_minor": 5453
+        },
+        {
+          "description": "Extra seats",
+          "amount_minor": 4688
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 3,
+    "split": "held_out",
+    "claim_minor": 12169,
+    "misleading": false,
+    "variant": "shadow",
+    "file": "R061-shadow.png",
+    "seed": 42,
+    "sha256": "88538278b797b2dc67087d6f2d666dc87605e2e6bf2530adca6a412df6306b84",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R062",
+    "category": "training",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Learn Works",
+      "transaction_date": "2026-02-15",
+      "receipt_number": "824586-62",
+      "currency": "EUR",
+      "subtotal_minor": 7910,
+      "tax_minor": 1503,
+      "tip_minor": 0,
+      "total_minor": 9413,
+      "items": [
+        {
+          "description": "Workshop fee",
+          "amount_minor": 6286
+        },
+        {
+          "description": "Course notes",
+          "amount_minor": 1624
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 9413,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R062-clean.png",
+    "seed": 42,
+    "sha256": "16d15089edf54b78b8d23b269bcc404ad46206abac640f6bef98a2deb539f311",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R062",
+    "category": "training",
+    "city": "Berlin",
+    "evidence": {
+      "merchant": "Learn Works",
+      "transaction_date": "2026-02-15",
+      "receipt_number": "824586-62",
+      "currency": "EUR",
+      "subtotal_minor": 7910,
+      "tax_minor": 1503,
+      "tip_minor": 0,
+      "total_minor": 9413,
+      "items": [
+        {
+          "description": "Workshop fee",
+          "amount_minor": 6286
+        },
+        {
+          "description": "Course notes",
+          "amount_minor": 1624
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 0,
+    "split": "held_out",
+    "claim_minor": 9413,
+    "misleading": false,
+    "variant": "faded",
+    "file": "R062-faded.png",
+    "seed": 42,
+    "sha256": "8d3a88d727de528314b453a240b3bcc621848e752dc3224f1263597bda438260",
+    "expected_flags": [],
+    "expected_action": "continue_checks"
+  },
+  {
+    "source_id": "R063",
+    "category": "events",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "City Forums",
+      "transaction_date": "2026-07-09",
+      "receipt_number": "255287-63",
+      "currency": "CAD",
+      "subtotal_minor": 24051,
+      "tax_minor": 3127,
+      "tip_minor": 0,
+      "total_minor": 27178,
+      "items": [
+        {
+          "description": "Day pass",
+          "amount_minor": 13174
+        },
+        {
+          "description": "Lunch voucher",
+          "amount_minor": 10877
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 33972,
+    "misleading": false,
+    "variant": "clean",
+    "file": "R063-clean.png",
+    "seed": 42,
+    "sha256": "826a1db8b0f00c833542af85390266df5504099cfdca4e203125bf1927370d8c",
+    "expected_flags": [
+      "AMOUNT_MISMATCH",
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  },
+  {
+    "source_id": "R063",
+    "category": "events",
+    "city": "Toronto",
+    "evidence": {
+      "merchant": "City Forums",
+      "transaction_date": "2026-07-09",
+      "receipt_number": "255287-63",
+      "currency": "CAD",
+      "subtotal_minor": 24051,
+      "tax_minor": 3127,
+      "tip_minor": 0,
+      "total_minor": 27178,
+      "items": [
+        {
+          "description": "Day pass",
+          "amount_minor": 13174
+        },
+        {
+          "description": "Lunch voucher",
+          "amount_minor": 10877
+        }
+      ],
+      "unreadable_fields": [],
+      "quality_flags": []
+    },
+    "layout": 1,
+    "split": "held_out",
+    "claim_minor": 33972,
+    "misleading": false,
+    "variant": "sideways",
+    "file": "R063-sideways.png",
+    "seed": 42,
+    "sha256": "8b1b6cdf535b4affb7d341e5be9e3146603545bb441a643caac66ee23a4e5794",
+    "expected_flags": [
+      "AMOUNT_MISMATCH",
+      "UNSUPPORTED_CURRENCY"
+    ],
+    "expected_action": "human_review"
+  }
+]

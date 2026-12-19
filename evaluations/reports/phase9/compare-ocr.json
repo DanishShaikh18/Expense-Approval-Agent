@@ -1,0 +1,563 @@
+{
+  "version": "receipt-header-v1",
+  "model": null,
+  "runtime": {},
+  "mode": "ocr",
+  "summary": {
+    "n": 32,
+    "first_ms": 331,
+    "p50_ms": 225.5,
+    "p95_ms": 331,
+    "failures": 0,
+    "retries": 0,
+    "merchant": [
+      32,
+      32
+    ],
+    "transaction_date": [
+      32,
+      32
+    ],
+    "receipt_number": [
+      30,
+      32
+    ],
+    "currency": [
+      30,
+      30
+    ],
+    "total_minor": [
+      30,
+      30
+    ],
+    "abstain": [
+      2,
+      2
+    ],
+    "wrong_total": 0
+  },
+  "records": [
+    {
+      "file": "R016-clean.png",
+      "variant": "clean",
+      "sha256": "3635d5b1a9d45b7f666f8c6a897e74b2c51871d539baff093bdbf641a9a886c6",
+      "ms": 331,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "River Deli",
+        "transaction_date": "2026-09-26",
+        "receipt_number": "375504-16",
+        "currency": "GBP",
+        "total_minor": 2401
+      }
+    },
+    {
+      "file": "R016-crop.png",
+      "variant": "crop",
+      "sha256": "5bca156366743d9cbbd3545fca8bf6d70d144040e040dcfb7b548349c0eac0d3",
+      "ms": 166,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "River Deli",
+        "transaction_date": "2026-09-26",
+        "receipt_number": "375504-16",
+        "currency": null,
+        "total_minor": null
+      }
+    },
+    {
+      "file": "R017-clean.png",
+      "variant": "clean",
+      "sha256": "c2cd0d0f42de99f4d16b05782800aef72a3160f3089f81abd1eb5c9e8c517a93",
+      "ms": 251,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Metro Cars",
+        "transaction_date": "2026-08-18",
+        "receipt_number": "245051-17",
+        "currency": "EUR",
+        "total_minor": 4646
+      }
+    },
+    {
+      "file": "R017-jpeg.png",
+      "variant": "jpeg",
+      "sha256": "71eae4dbc2fc913ba30995cbfd10c7b027ecdb8cb972439d9cc78fbaf62d2db9",
+      "ms": 271,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Metro Cars",
+        "transaction_date": "2026-08-18",
+        "receipt_number": "245051-17",
+        "currency": "EUR",
+        "total_minor": 4646
+      }
+    },
+    {
+      "file": "R018-clean.png",
+      "variant": "clean",
+      "sha256": "037ac3c2873f323c31789cfc660b818f3fd6796eec5dfa852ee0569422563bb9",
+      "ms": 230,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Pine Lodge",
+        "transaction_date": "2026-02-20",
+        "receipt_number": "757924-18",
+        "currency": "CAD",
+        "total_minor": 16080
+      }
+    },
+    {
+      "file": "R018-shadow.png",
+      "variant": "shadow",
+      "sha256": "d622780f0b6d7b8bddae770987ed019183c0f2646a2f7556fad4c1d1f3d2dcef",
+      "ms": 242,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Pine Lodge",
+        "transaction_date": "2026-02-20",
+        "receipt_number": "757924-18",
+        "currency": "CAD",
+        "total_minor": 16080
+      }
+    },
+    {
+      "file": "R019-clean.png",
+      "variant": "clean",
+      "sha256": "ff1f4976023eee3862187019d76ee8607e4a7a416c22993759f7a7861f20def4",
+      "ms": 272,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Atlas Connect",
+        "transaction_date": "2026-04-08",
+        "receipt_number": "654816-19",
+        "currency": "USD",
+        "total_minor": 33349
+      }
+    },
+    {
+      "file": "R019-faded.png",
+      "variant": "faded",
+      "sha256": "fd564bee10efa946037c54d3589adda74830f7ee5b7dae68033bf83ffffbf847",
+      "ms": 222,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Atlas Connect",
+        "transaction_date": "2026-04-08",
+        "receipt_number": "654816-19",
+        "currency": "USD",
+        "total_minor": 33349
+      }
+    },
+    {
+      "file": "R020-clean.png",
+      "variant": "clean",
+      "sha256": "37865b118fbc978c1e8a287b475abfdd6249c5a627abfca952e55350db707804",
+      "ms": 194,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Blue Stationery",
+        "transaction_date": "2026-04-16",
+        "receipt_number": "663054-20",
+        "currency": "INR",
+        "total_minor": 281343
+      }
+    },
+    {
+      "file": "R020-sideways.png",
+      "variant": "sideways",
+      "sha256": "b1e7f32315d11e963cbec878dc934d116e01d7e43eb191268f2670aba3507732",
+      "ms": 351,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Blue Stationery",
+        "transaction_date": "2026-04-16",
+        "receipt_number": "663054-20",
+        "currency": "INR",
+        "total_minor": 281343
+      }
+    },
+    {
+      "file": "R021-clean.png",
+      "variant": "clean",
+      "sha256": "654cf720949b23bef146595fc0345d1b31a0f0b5e63888025794a8420f8d0094",
+      "ms": 224,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Field Cloud",
+        "transaction_date": "2026-04-14",
+        "receipt_number": "857168-21",
+        "currency": "GBP",
+        "total_minor": 13709
+      }
+    },
+    {
+      "file": "R021-low_res.png",
+      "variant": "low_res",
+      "sha256": "0bca84ae8362b34f1431eb184e4ee078ea03e8918fe181c53bfb40d468a3cb16",
+      "ms": 168,
+      "attempts": 1,
+      "error": null,
+      "errors": {
+        "receipt_number": [
+          "857168-21",
+          "857"
+        ]
+      },
+      "prediction": {
+        "merchant": "Field Cloud",
+        "transaction_date": "2026-04-14",
+        "receipt_number": "857",
+        "currency": "GBP",
+        "total_minor": 13709
+      }
+    },
+    {
+      "file": "R022-clean.png",
+      "variant": "clean",
+      "sha256": "934655adc904eba7a8067e05a33bc713005dbda12dc6b25e98946ab64f6c410b",
+      "ms": 208,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Skills House",
+        "transaction_date": "2026-05-02",
+        "receipt_number": "755674-22",
+        "currency": "EUR",
+        "total_minor": 12466
+      }
+    },
+    {
+      "file": "R022-blur.png",
+      "variant": "blur",
+      "sha256": "cef03a914b055f194a9c4ca9cfc9e177fcbd8445e3b45c0cf4b67ebe4a2e7e62",
+      "ms": 197,
+      "attempts": 1,
+      "error": null,
+      "errors": {
+        "receipt_number": [
+          "755674-22",
+          null
+        ]
+      },
+      "prediction": {
+        "merchant": "Skills House",
+        "transaction_date": "2026-05-02",
+        "receipt_number": null,
+        "currency": "EUR",
+        "total_minor": 12466
+      }
+    },
+    {
+      "file": "R023-clean.png",
+      "variant": "clean",
+      "sha256": "52429fdf782821833f46af1509cd629eebc0c85fedf60e1cc5f7bbb0476cef24",
+      "ms": 208,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Summit Hall",
+        "transaction_date": "2026-08-29",
+        "receipt_number": "665579-23",
+        "currency": "CAD",
+        "total_minor": 22010
+      }
+    },
+    {
+      "file": "R023-skew.png",
+      "variant": "skew",
+      "sha256": "2cc3e2f3dea6b4ffdeed90e9d37ac021f135d5fec30c0cddbcf89c7f3b6562bc",
+      "ms": 241,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Summit Hall",
+        "transaction_date": "2026-08-29",
+        "receipt_number": "665579-23",
+        "currency": "CAD",
+        "total_minor": 22010
+      }
+    },
+    {
+      "file": "R056-clean.png",
+      "variant": "clean",
+      "sha256": "1f60107cceda8bfc2a5f102faa9203abe16c93d25048154377f25f9fd624b480",
+      "ms": 296,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Oak & Thyme",
+        "transaction_date": "2026-09-10",
+        "receipt_number": "212235-56",
+        "currency": "GBP",
+        "total_minor": 3818
+      }
+    },
+    {
+      "file": "R056-low_res.png",
+      "variant": "low_res",
+      "sha256": "c42d45b55d080dc05f4a5c0514f14bb835a09abd8e8846c9de258a0fdc9ad8d8",
+      "ms": 189,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Oak & Thyme",
+        "transaction_date": "2026-09-10",
+        "receipt_number": "212235-56",
+        "currency": "GBP",
+        "total_minor": 3818
+      }
+    },
+    {
+      "file": "R057-clean.png",
+      "variant": "clean",
+      "sha256": "0f9f017ecdfa42578476d84285a0b8a22dc56290c212a6bffd4010e5f3196f63",
+      "ms": 193,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "North Taxi",
+        "transaction_date": "2026-05-25",
+        "receipt_number": "852470-57",
+        "currency": "EUR",
+        "total_minor": 2585
+      }
+    },
+    {
+      "file": "R057-blur.png",
+      "variant": "blur",
+      "sha256": "d9805530f474576b107670ed69810935d44a7fcd57d964c3c1df23d18dad114f",
+      "ms": 188,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "North Taxi",
+        "transaction_date": "2026-05-25",
+        "receipt_number": "852470-57",
+        "currency": "EUR",
+        "total_minor": 2585
+      }
+    },
+    {
+      "file": "R058-clean.png",
+      "variant": "clean",
+      "sha256": "34bb750585d940358b2101bb564e89651d6bfa70a887ea419165370c352edc56",
+      "ms": 164,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Bay Inn",
+        "transaction_date": "2026-08-08",
+        "receipt_number": "629959-58",
+        "currency": "CAD",
+        "total_minor": 27326
+      }
+    },
+    {
+      "file": "R058-skew.png",
+      "variant": "skew",
+      "sha256": "32251eeeae6195d5631ba704f3b336583fb300f5142a71950bc361d1d351954c",
+      "ms": 193,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Bay Inn",
+        "transaction_date": "2026-08-08",
+        "receipt_number": "629959-58",
+        "currency": "CAD",
+        "total_minor": 27326
+      }
+    },
+    {
+      "file": "R059-clean.png",
+      "variant": "clean",
+      "sha256": "a3f60bab42f5bcb130b62562c771b4983c465d967547f39f74a56c9570eacc4c",
+      "ms": 228,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Swift Skies",
+        "transaction_date": "2026-04-21",
+        "receipt_number": "544151-59",
+        "currency": "USD",
+        "total_minor": 41519
+      }
+    },
+    {
+      "file": "R059-crop.png",
+      "variant": "crop",
+      "sha256": "aef83711c752fa9a8cee643ead47135b080a9c9b5845a7c9a6438d8339567e1f",
+      "ms": 147,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Swift Skies",
+        "transaction_date": "2026-04-21",
+        "receipt_number": "544151-59",
+        "currency": null,
+        "total_minor": null
+      }
+    },
+    {
+      "file": "R060-clean.png",
+      "variant": "clean",
+      "sha256": "8ed8cc6ebc77f924fd53e500734deaaa0974ceb987f2964bd8505c7ace22e355",
+      "ms": 217,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Desk Depot",
+        "transaction_date": "2026-04-14",
+        "receipt_number": "768061-60",
+        "currency": "INR",
+        "total_minor": 278529
+      }
+    },
+    {
+      "file": "R060-jpeg.png",
+      "variant": "jpeg",
+      "sha256": "7b9baa819634237c37f4116eb2cc15ac9e3388992b000283722895bf2c237361",
+      "ms": 255,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Desk Depot",
+        "transaction_date": "2026-04-14",
+        "receipt_number": "768061-60",
+        "currency": "INR",
+        "total_minor": 278529
+      }
+    },
+    {
+      "file": "R061-clean.png",
+      "variant": "clean",
+      "sha256": "8430a15640ca7c68e01eb448ecb3e18a38831b7f3ccec21c1de7e5bc92e71930",
+      "ms": 233,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Byte Studio",
+        "transaction_date": "2026-09-14",
+        "receipt_number": "548462-61",
+        "currency": "GBP",
+        "total_minor": 12169
+      }
+    },
+    {
+      "file": "R061-shadow.png",
+      "variant": "shadow",
+      "sha256": "88538278b797b2dc67087d6f2d666dc87605e2e6bf2530adca6a412df6306b84",
+      "ms": 227,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Byte Studio",
+        "transaction_date": "2026-09-14",
+        "receipt_number": "548462-61",
+        "currency": "GBP",
+        "total_minor": 12169
+      }
+    },
+    {
+      "file": "R062-clean.png",
+      "variant": "clean",
+      "sha256": "16d15089edf54b78b8d23b269bcc404ad46206abac640f6bef98a2deb539f311",
+      "ms": 253,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Learn Works",
+        "transaction_date": "2026-02-15",
+        "receipt_number": "824586-62",
+        "currency": "EUR",
+        "total_minor": 9413
+      }
+    },
+    {
+      "file": "R062-faded.png",
+      "variant": "faded",
+      "sha256": "8d3a88d727de528314b453a240b3bcc621848e752dc3224f1263597bda438260",
+      "ms": 208,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "Learn Works",
+        "transaction_date": "2026-02-15",
+        "receipt_number": "824586-62",
+        "currency": "EUR",
+        "total_minor": 9413
+      }
+    },
+    {
+      "file": "R063-clean.png",
+      "variant": "clean",
+      "sha256": "826a1db8b0f00c833542af85390266df5504099cfdca4e203125bf1927370d8c",
+      "ms": 247,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "City Forums",
+        "transaction_date": "2026-07-09",
+        "receipt_number": "255287-63",
+        "currency": "CAD",
+        "total_minor": 27178
+      }
+    },
+    {
+      "file": "R063-sideways.png",
+      "variant": "sideways",
+      "sha256": "8b1b6cdf535b4affb7d341e5be9e3146603545bb441a643caac66ee23a4e5794",
+      "ms": 250,
+      "attempts": 1,
+      "error": null,
+      "errors": {},
+      "prediction": {
+        "merchant": "City Forums",
+        "transaction_date": "2026-07-09",
+        "receipt_number": "255287-63",
+        "currency": "CAD",
+        "total_minor": 27178
+      }
+    }
+  ]
+}
