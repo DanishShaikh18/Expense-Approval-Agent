@@ -1,0 +1,366 @@
+{
+  "runtime": "PyTessBaseAPI",
+  "model": "qwen3-vl:2b-instruct",
+  "complete_headers": 8,
+  "false_totals": 0,
+  "calls": 2,
+  "inference_attempts": 3,
+  "cases": [
+    {
+      "layout": "rail-complete",
+      "expected": {
+        "merchant": "Granite Rail",
+        "receipt_number": "GR-481",
+        "transaction_date": "2026-10-17",
+        "total_minor": 5040,
+        "currency": "GBP"
+      },
+      "ocr": {
+        "merchant": "Granite Rail",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": "GBP",
+        "total_minor": 5040
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "suggested",
+      "attempts": 2,
+      "suggestions": {
+        "receipt_number": "GR-481"
+      }
+    },
+    {
+      "layout": "rail-missing_id",
+      "expected": {
+        "merchant": "Granite Rail",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "total_minor": 5040,
+        "currency": "GBP"
+      },
+      "ocr": {
+        "merchant": "Granite Rail",
+        "receipt_number": null,
+        "transaction_date": null,
+        "currency": "GBP",
+        "total_minor": 5040
+      },
+      "errors": [
+        "transaction_date"
+      ],
+      "route": "insufficient_id_evidence",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "rail-truncated",
+      "expected": {
+        "merchant": "Granite Rail",
+        "receipt_number": "GR-481",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Granite Rail",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "rail-conflict",
+      "expected": {
+        "merchant": "Granite Rail",
+        "receipt_number": "GR-481",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Granite Rail",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "retail-complete",
+      "expected": {
+        "merchant": "Copper Goods",
+        "receipt_number": "CG287",
+        "transaction_date": "2026-10-17",
+        "total_minor": 129600,
+        "currency": "USD"
+      },
+      "ocr": {
+        "merchant": "Copper Goods",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": "USD",
+        "total_minor": 129600
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "suggested",
+      "attempts": 1,
+      "suggestions": {
+        "receipt_number": "CG287"
+      }
+    },
+    {
+      "layout": "retail-missing_id",
+      "expected": {
+        "merchant": "Copper Goods",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "total_minor": 129600,
+        "currency": "USD"
+      },
+      "ocr": {
+        "merchant": "Copper Goods",
+        "receipt_number": null,
+        "transaction_date": null,
+        "currency": "USD",
+        "total_minor": 129600
+      },
+      "errors": [
+        "transaction_date"
+      ],
+      "route": "insufficient_id_evidence",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "retail-truncated",
+      "expected": {
+        "merchant": "Copper Goods",
+        "receipt_number": "CG287",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Copper Goods",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "retail-conflict",
+      "expected": {
+        "merchant": "Copper Goods",
+        "receipt_number": "CG287",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Copper Goods",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [
+        "receipt_number"
+      ],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "cafe-complete",
+      "expected": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "total_minor": 2200,
+        "currency": "EUR"
+      },
+      "ocr": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "currency": "EUR",
+        "total_minor": 2200
+      },
+      "errors": [],
+      "route": "ocr_complete",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "cafe-missing_id",
+      "expected": {
+        "merchant": "Canal Bistro",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "total_minor": 2200,
+        "currency": "EUR"
+      },
+      "ocr": {
+        "merchant": "Canal Bistro",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": "EUR",
+        "total_minor": 2200
+      },
+      "errors": [],
+      "route": "insufficient_id_evidence",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "cafe-truncated",
+      "expected": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "cafe-conflict",
+      "expected": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Canal Bistro",
+        "receipt_number": "5729",
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "parking-complete",
+      "expected": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "total_minor": 1320,
+        "currency": "USD"
+      },
+      "ocr": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "currency": "USD",
+        "total_minor": 1320
+      },
+      "errors": [],
+      "route": "ocr_complete",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "parking-missing_id",
+      "expected": {
+        "merchant": "Elm Parking",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "total_minor": 1320,
+        "currency": "USD"
+      },
+      "ocr": {
+        "merchant": "Elm Parking",
+        "receipt_number": null,
+        "transaction_date": "2026-10-17",
+        "currency": "USD",
+        "total_minor": 1320
+      },
+      "errors": [],
+      "route": "insufficient_id_evidence",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "parking-truncated",
+      "expected": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    },
+    {
+      "layout": "parking-conflict",
+      "expected": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "total_minor": null,
+        "currency": null
+      },
+      "ocr": {
+        "merchant": "Elm Parking",
+        "receipt_number": "EP-204",
+        "transaction_date": "2026-10-17",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": [],
+      "route": "no_unique_total",
+      "attempts": 0,
+      "suggestions": {}
+    }
+  ]
+}

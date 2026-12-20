@@ -194,3 +194,37 @@ signatures = table(
     sa.Index("ix_receipt_identifier", "merchant", "number"),
     sa.Index("ix_receipt_day", "day", "currency"),
 )
+
+authorizations = table(
+    "business_authorizations",
+    key(),
+    ref("employee_id", "employees"),
+    ref("category", "expense_categories"),
+    required("purpose"),
+    required("document"),
+    C("approved", sa.Boolean(create_constraint=True, name="approved"), nullable=False),
+    C("checks", sa.JSON, nullable=False),
+    C("attendees", sa.Integer),
+    C("nights", sa.Integer),
+    check("attendees IS NULL OR attendees > 0", name="attendees"),
+    check("nights IS NULL OR nights > 0", name="nights"),
+)
+transactions = table(
+    "employee_transactions",
+    key(),
+    ref("employee_id", "employees"),
+    C("authorization_id", S, FK("business_authorizations.id"), unique=True),
+    required("merchant"),
+    required("receipt_number"),
+    required("currency"),
+    money("amount_minor"),
+    C("day", sa.Date, nullable=False),
+    required("status"),
+    check("status IN ('posted','pending','reversed','company_paid')", name="state"),
+    sa.Index("ix_transaction_lookup", "employee_id", "day", "receipt_number"),
+)
+matches = table(
+    "transaction_matches",
+    C("transaction_id", S, FK("employee_transactions.id"), primary_key=True),
+    C("claim_id", S, FK("expense_claims.id"), nullable=False, unique=True),
+)

@@ -1,0 +1,294 @@
+{
+  "PyTessBaseAPI": [
+    {
+      "layout": "kiosk-original",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": 2052,
+        "currency": "USD"
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": "USD",
+        "total_minor": 2052
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-small",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": 2052,
+        "currency": "USD"
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": "USD",
+        "total_minor": 2052
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-cropped",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-duplicate_total",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-original",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": 55200,
+        "currency": "GBP"
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": "GBP",
+        "total_minor": 55200
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-small",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": 55200,
+        "currency": "GBP"
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": "GBP",
+        "total_minor": 55200
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-cropped",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-duplicate_total",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    }
+  ],
+  "WasmEngine": [
+    {
+      "layout": "kiosk-original",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": 2052,
+        "currency": "USD"
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": "USD",
+        "total_minor": 2052
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-small",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": 2052,
+        "currency": "USD"
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": "USD",
+        "total_minor": 2052
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-cropped",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "kiosk-duplicate_total",
+      "expected": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "Harbor Print",
+        "receipt_number": "98154",
+        "transaction_date": "2026-08-11",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-original",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": 55200,
+        "currency": "GBP"
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": "GBP",
+        "total_minor": 55200
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-small",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": 55200,
+        "currency": "GBP"
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": "GBP",
+        "total_minor": 55200
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-cropped",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    },
+    {
+      "layout": "service-duplicate_total",
+      "expected": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "total_minor": null,
+        "currency": null
+      },
+      "predicted": {
+        "merchant": "West Studio",
+        "receipt_number": "WS-885",
+        "transaction_date": "2026-09-14",
+        "currency": null,
+        "total_minor": null
+      },
+      "errors": []
+    }
+  ]
+}

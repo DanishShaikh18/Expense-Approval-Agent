@@ -114,6 +114,7 @@ export function Submit({ session, open, refresh }: Nav) {
             Extraction mode
             <select value={mode} onChange={(e) => choose(e.target.value)}>
               <option value="ocr">Live OCR · Tesseract</option>
+              <option value="selective">Selective OCR + local vision</option>
               <option value="replay">Replay · recorded OCR</option>
               <option disabled={!session.live} value="text">
                 OCR + text model
@@ -123,6 +124,13 @@ export function Submit({ session, open, refresh }: Nav) {
               </option>
             </select>
           </label>
+          {mode === "selective" && (
+            <p>
+              {session.live
+                ? "Vision can suggest missing identifiers only when a unique total is printed. Suggestions require review."
+                : "Local vision is disabled. Missing identifiers go to review."}
+            </p>
+          )}
           {mode === "replay" && (
             <p>
               Use data/fixtures/ocr/R019-clean.png with airfare, USD 333.49 and

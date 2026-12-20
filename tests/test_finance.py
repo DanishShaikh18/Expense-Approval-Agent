@@ -28,7 +28,10 @@ def ledger(engine: sa.Engine) -> sa.Engine:
         conn.execute(db.categories.insert(), dict(id="meals", name="Meals"))
         conn.execute(
             db.employees.insert(),
-            [dict(id=x, department_id="D", role="staff") for x in ("A", "B", "manager")],
+            [
+                dict(id=x, department_id="D", role="manager" if x == "manager" else "staff")
+                for x in ("A", "B", "manager")
+            ],
         )
         conn.execute(
             db.budgets.insert(),

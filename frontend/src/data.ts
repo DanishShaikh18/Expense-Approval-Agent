@@ -54,6 +54,15 @@ export type Claim = {
   revision: number;
   status: string;
   mode: string;
+  enterprise?: {
+    status: string;
+    transaction: string | null;
+    authorization: string | null;
+    document: string | null;
+  } | null;
+  read_only?: boolean;
+  route?: string;
+  suggestions?: Record<string, string>;
   evidence: Evidence;
   facts: {
     checks: Record<string, boolean>;
@@ -61,10 +70,42 @@ export type Claim = {
     nights: number | null;
     attendees: number | null;
   };
-  signals: { code: string; reason?: string; related?: string[] }[];
+  signals: {
+    code: string;
+    reason?: string;
+    related?: string[];
+    resolution?: string;
+  }[];
   discussion: { actor: string; details: { justification: string } }[];
 };
 export type Context = {
+  controls: {
+    revision: number;
+    history: {
+      revision: number;
+      actor: string;
+      material: boolean;
+      before_currency: string | null;
+      after_currency: string | null;
+      changes: {
+        field: string;
+        before: unknown;
+        after: unknown;
+        material: boolean;
+      }[];
+    }[];
+    editors: string[];
+    exceptions: string[];
+    blockers: string[];
+    reasons: string[];
+    can_authorize: boolean;
+    grant: {
+      actor: string;
+      reference: string;
+      justification: string;
+      codes: string[];
+    } | null;
+  };
   rules: { title: string; text: string; citation: string }[];
   checks: string[];
   reviews: { action: string; reviewer_id: string; justification: string }[];

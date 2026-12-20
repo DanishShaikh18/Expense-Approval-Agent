@@ -8,10 +8,11 @@ from pathlib import Path
 from random import Random
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 from backend.core.config import Settings
 from backend.domain.contracts import Evidence
+from pipelines.generation.fonts import receipt_font
 
 CATALOG = {
     "meals": (
@@ -117,12 +118,7 @@ def render(row: Row) -> tuple[Image.Image, int]:
 
     def line(left: str, right: str = "", center: bool = False, bold: bool = False) -> None:
         nonlocal y
-        font = ImageFont.truetype(
-            "C:/Windows/Fonts/" + face + ("bd" if face in ("arial", "cour") else "b") + ".ttf"
-            if bold
-            else "C:/Windows/Fonts/" + face + ".ttf",
-            29 if bold else 24,
-        )
+        font = receipt_font(face, 29 if bold else 24, bold)
         draw.text(
             (width // 2 if center else 26, y),
             left,

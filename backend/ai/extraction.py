@@ -2,6 +2,7 @@
 
 import base64
 import io
+import re
 from datetime import date
 from typing import Literal
 
@@ -118,3 +119,67 @@ class Extractor:
                             content=PROMPT + " Output one JSON object. Do not explain."
                         )
         raise RuntimeError("Retry bound exceeded")
+
+
+def id_fragment(text: str) -> str | None:
+    """Only consider a single damaged identifier line, never a price or a bare date."""
+    hits = []
+    for line in text.splitlines():
+        m = re.match(
+            r"^\s*(?:[a-z ]{0,24}(?:\#|id:|no\.|number:)|reference:)"
+            r"\s*([a-z0-9-]{3,40})(?![a-z0-9-])",
+            line,
+            re.I,
+        )
+        if m and any(c.isdigit() for c in m[1]) and not re.match(r"[.,]\d", line[m.end() :]):
+            hits.append(m[1].upper().replace("-", ""))
+    return hits[0] if len(hits) == 1 else None
+
+
+def selective(
+    settings: Settings, image: Image.Image, evidence: Evidence, text: str
+) -> tuple[Evidence, str, int, dict[str, str]]:
+    """A local second read may suggest missing identifiers. It has no payment authority."""
+    if evidence.total_minor is None or evidence.currency is None:
+        return evidence, "no_unique_total", 0, {}
+    if evidence.quality_flags or evidence.unreadable_fields or not evidence.merchant:
+        return evidence, "insufficient_evidence", 0, {}
+    missing = [k for k in ("receipt_number", "transaction_date") if not getattr(evidence, k)]
+    if not missing:
+        return evidence, "ocr_complete", 0, {}
+    flagged = evidence.model_copy(update={"quality_flags": ("HEADER_REVIEW",)})
+    fragment = id_fragment(text)
+    if missing != ["receipt_number"] or not fragment:
+        return flagged, "insufficient_id_evidence", 0, {}
+    if settings.mode != "live":
+        return flagged, "model_disabled", 0, {}
+    try:
+        header, attempts, _ = Extractor(settings, "vision").extract(image)
+    except (ValueError, RuntimeError, OSError):
+        return flagged, "model_unavailable", 0, {}
+    if header is None:
+        return flagged, "model_unavailable", attempts, {}
+    prediction = header.fields()
+    if any(
+        prediction[k] != v
+        for k, v in (
+            ("currency", evidence.currency),
+            ("total_minor", evidence.total_minor),
+            ("merchant", evidence.merchant),
+            ("receipt_number", evidence.receipt_number),
+            (
+                "transaction_date",
+                evidence.transaction_date.isoformat() if evidence.transaction_date else None,
+            ),
+        )
+        if v is not None
+    ):
+        return flagged, "model_disagrees", attempts, {}
+    identifier = header.receipt_number
+    if identifier and (
+        not re.fullmatch(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", identifier)
+        or identifier.upper().replace("-", "") != fragment
+    ):
+        return flagged, "uncorroborated", attempts, {}
+    suggestions = {"receipt_number": identifier} if identifier else {}
+    return flagged, "suggested" if suggestions else "model_abstained", attempts, suggestions

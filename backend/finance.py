@@ -3,7 +3,7 @@
 import hashlib
 import json
 from dataclasses import asdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
 
 import sqlalchemy as sa
@@ -12,6 +12,8 @@ from backend.database import schema as db
 from backend.domain.contracts import BudgetSnapshot, Claim, Contract, Evidence, ReviewDecision
 from backend.domain.financial import Signal, Signature, compare, fingerprint, outlier, reconcile
 from backend.domain.policy import Facts, Policy, evaluate, select
+from backend.enterprise import Match, resolve
+from backend.review import ExceptionRequest, controls, is_manager
 
 C, R, H, S = db.claims, db.receipts, db.reservations, db.signatures
 
@@ -21,6 +23,7 @@ class Assessment(Contract):
     status: Literal["processing", "review", "rejected", "approved"]
     signals: tuple[Signal, ...]
     before: BudgetSnapshot
+    enterprise: Match | None = None
 
 
 def balance(conn: sa.Connection, department: str, claim: Claim) -> BudgetSnapshot:
@@ -180,6 +183,7 @@ def submit(
     policies: tuple[Policy, ...],
     source: str,
     *,
+    use_enterprise: bool = False,
     correction: ReviewDecision | None = None,
     revision: int = 0,
     authorized: frozenset[str] = frozenset(),
@@ -209,11 +213,21 @@ def submit(
     digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
     policy = select(policies, claim.expense_date)
     with engine.connect().execution_options(immediate=True) as conn, conn.begin():
+        if correction and not is_manager(conn, correction.reviewer_id):
+            raise ValueError("Invalid correction reviewer")
         current = conn.scalar(sa.select(C.c.status).where(C.c.id == cid))
         old = conn.scalar(sa.select(db.audit.c.details).where(db.audit.c.id == kind + ":" + cid))
         if old:
             if old["digest"] != digest:
                 raise ValueError("Conflicting claim ID")
+            if correction:
+                recorded = conn.execute(
+                    sa.select(db.reviews.c.reviewer_id, db.reviews.c.justification).where(
+                        db.reviews.c.id == extraction_id
+                    )
+                ).one()
+                if tuple(recorded) != (correction.reviewer_id, correction.justification):
+                    raise ValueError("Conflicting correction")
             return Assessment.model_validate(old["assessment"] | {"status": current})
         if correction:
             previous = latest(conn, cid)
@@ -234,6 +248,11 @@ def submit(
         )
         if not department:
             raise ValueError("Unknown employee")
+        match = None
+        if use_enterprise:
+            match, verified = resolve(conn, claim, evidence, facts.submitted)
+            if not correction:
+                facts = verified
         snapshot = balance(conn, department, claim)
         ceiling = None
         if policy:
@@ -243,10 +262,53 @@ def submit(
                 if units:
                     ceiling = rule.limit * units
         flags = reconcile(claim, evidence)
+        if match and match.status not in {"matched", "unmatched"}:
+            flags.append(
+                Signal(
+                    code="TRANSACTION_" + match.status.upper(),
+                    reason="Enterprise transaction requires resolution: " + match.status,
+                )
+            )
+        if correction and match:
+            history = conn.scalars(
+                sa.select(db.audit.c.details).where(
+                    db.audit.c.claim_id == cid,
+                    sa.or_(
+                        db.audit.c.event_type == "assessed",
+                        db.audit.c.event_type.like("revision-%"),
+                    ),
+                )
+            )
+            prior_links = [record["assessment"].get("enterprise") or {} for record in history]
+            if any(
+                (link.get("transaction") and link["transaction"] != match.transaction)
+                or (link.get("status") == "ambiguous" and match.status == "unmatched")
+                for link in prior_links
+            ):
+                flags.append(
+                    Signal(code="TRANSACTION_REMOVED", reason="Cannot discard enterprise evidence")
+                )
+            if match.status == "matched" and (
+                any(facts.checks.get(k) != v for k, v in verified.checks.items())
+                or (verified.attendees is not None and verified.attendees != facts.attendees)
+                or (verified.nights is not None and verified.nights != facts.nights)
+            ):
+                flags.append(
+                    Signal(
+                        code="AUTHORIZATION_CONFLICT",
+                        reason="Facts conflict with the business authorization",
+                    )
+                )
         flags.extend(risks(conn, claim, department, sig, ceiling))
         findings = evaluate(policies, claim, evidence, facts)
         for f in findings:
-            flags.append(Signal(code=f.code, reason=f"{f.citation or 'Evidence'}: {f.reason}"))
+            flags.append(
+                Signal(
+                    code=f.code,
+                    reason=f"{f.citation or 'Evidence'}: {f.reason}",
+                    resolution=f.resolution,
+                )
+            )
         if snapshot.remaining_minor < claim.amount_minor:
             flags.append(
                 Signal(code="BUDGET_EXCEEDED", reason=f"Available {snapshot.remaining_minor}")
@@ -256,6 +318,7 @@ def submit(
             status="review" if flags or correction else "processing",
             signals=tuple(flags),
             before=snapshot,
+            enterprise=match,
         )
         if correction:
             conn.execute(S.update().where(S.c.receipt_id == cid).values(**asdict(sig)))
@@ -308,12 +371,41 @@ def submit(
                 digest=digest,
                 assessment=result.model_dump(mode="json"),
                 policy=policy.version if policy else None,
-                facts=payload["facts"],
+                facts=facts.model_dump(mode="json"),
                 findings=[f.model_dump() for f in findings],
             ),
             correction.reviewer_id if correction else "system",
         )
         return result
+
+
+def authorize_exception(
+    engine: sa.Engine, cid: str, user: str, request: ExceptionRequest, *, authorized: frozenset[str]
+) -> None:
+    """One immutable Finance grant per assessment. Never reserve or settle funds here."""
+    with engine.connect().execution_options(immediate=True) as conn, conn.begin():
+        if user not in authorized or not is_manager(conn, user, finance=True):
+            raise PermissionError("Finance manager required")
+        claim = conn.execute(sa.select(C.c.status, C.c.employee_id).where(C.c.id == cid)).one()
+        details = latest(conn, cid)
+        if not details or request.revision != details["revision"] or claim.status != "review":
+            raise ValueError("Stale exception request")
+        gate = controls(conn, cid, details, user)
+        if user == claim.employee_id or user in gate["editors"]:
+            raise PermissionError("Independent Finance manager required")
+        if gate["blockers"] or sorted(request.codes) != gate["exceptions"]:
+            raise ValueError("Resolve blockers and acknowledge every current exception")
+        payload = dict(
+            request.model_dump(mode="json"),
+            codes=sorted(request.codes),
+            digest=details["digest"],
+            policy=details["policy"],
+        )
+        if gate["grant"]:
+            if gate["grant"] == dict(actor=user, **payload):
+                return
+            raise ValueError("Authorization already recorded")
+        event(conn, cid, f"exception-{request.revision}", payload, user)
 
 
 def settle(
@@ -323,7 +415,8 @@ def settle(
     review: ReviewDecision | None = None,
     *,
     authorized: frozenset[str] = frozenset(),
-) -> None:
+    revision: int = 0,
+) -> Literal["review"] | None:
     """Only trusted orchestration may settle. Flagged claims require independent review."""
     if decision not in ("approved", "rejected"):
         raise ValueError("Invalid decision")
@@ -332,38 +425,37 @@ def settle(
         details = latest(conn, cid)
         if not details:
             raise ValueError("Not a workflow claim")
+        if revision != details["revision"]:
+            raise ValueError("Stale settlement revision")
         actor = "system"
         if review:
             actor = review.reviewer_id
             if (
                 actor not in authorized
+                or not is_manager(conn, actor)
                 or actor == row["employee_id"]
                 or review.claim_id != cid
                 or review.action != ("approve" if decision == "approved" else "reject")
             ):
                 raise ValueError("Invalid reviewer or decision")
         final = review.model_dump() if review else {}
+        decision_record = dict(final, revision=revision, assessment_digest=details["digest"])
         if row["status"] in ("approved", "rejected"):
             prior = conn.scalar(
                 sa.select(db.audit.c.details).where(db.audit.c.id == decision + ":" + cid)
             )
-            if row["status"] == decision and prior == final:
-                return
+            if row["status"] == decision and prior in (final, decision_record):
+                return None
             raise ValueError("Conflicting final decision")
         if row["status"] == "review":
             if not review:
                 raise ValueError("Explicit review required")
             if decision == "approved":
-                codes = {s["code"] for s in details["assessment"]["signals"]}
-                allowed = {
-                    "HIGH_FREQUENCY",
-                    "ANOMALOUS_SPENDING",
-                    "POSSIBLE_SPLIT",
-                    "DUPLICATE_SUSPECTED",
-                    "BUDGET_EXCEEDED",
-                }
-                if codes - allowed:
-                    raise ValueError("Resolve evidence or policy issues before approval")
+                gate = controls(conn, cid, details, actor)
+                if gate["reasons"]:
+                    raise ValueError("; ".join(gate["reasons"]))
+                if gate["grant"] and gate["grant"]["actor"] not in authorized:
+                    raise ValueError("Finance reviewer disabled")
         elif row["status"] != "processing":
             raise ValueError("Unexpected status")
         else:
@@ -397,10 +489,38 @@ def settle(
                 < candidate.amount_minor
             ):
                 raise ValueError("Insufficient budget")
+            link = details["assessment"].get("enterprise")
+            if link:
+                extraction = f"{cid}:{revision}" if revision else cid
+                raw = conn.scalar(
+                    sa.select(db.extractions.c.evidence).where(db.extractions.c.id == extraction)
+                )
+                evidence = Evidence.model_validate_json(json.dumps(raw))
+                actual, verified = resolve(
+                    conn, candidate, evidence, date.fromisoformat(details["facts"]["submitted"])
+                )
+                if actual.model_dump() != link or (
+                    not review and verified.model_dump(mode="json") != details["facts"]
+                ):
+                    if row["status"] == "processing":
+                        conn.execute(C.update().where(C.c.id == cid).values(status="review"))
+                        event(
+                            conn,
+                            cid,
+                            "transaction_changed",
+                            dict(revision=revision, status=actual.status),
+                        )
+                        return "review"
+                    raise ValueError("Transaction no longer eligible")
+                if actual.status == "matched":
+                    conn.execute(
+                        db.matches.insert(), dict(transaction_id=actual.transaction, claim_id=cid)
+                    )
         if review:
             conn.execute(db.reviews.insert(), dict(id=cid, **final))
         conn.execute(C.update().where(C.c.id == cid).values(status=decision))
-        event(conn, cid, decision, final, actor)
+        event(conn, cid, decision, decision_record, actor)
+    return None
 
 
 def recover(engine: sa.Engine, older_than: timedelta) -> list[str]:

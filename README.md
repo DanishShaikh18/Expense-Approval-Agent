@@ -8,6 +8,14 @@ A local expense review system that compares what an employee claims with what a 
 
 [Spending overview](docs/overview.png) · [Workflow inspector](docs/trace.png) · [AI evaluation](docs/metrics.png)
 
+## Investigate a claim
+
+In the dashboard choose **Selective OCR + local vision** to request a second read of a damaged receipt ID. With live mode enabled, only corroborated ID suggestions are shown to the reviewer. The original evidence stays unchanged. A missing or disputed total goes to review without a model call.
+
+As a manager, open **Investigation**, select **Investigate this claim** and click **Ask assistant**. Inspect the amount comparison, linked claims, policy sources, budget projection and reviewer restrictions. Use **Which policy applies?** for a question scoped to the claim date and category.
+
+The [document and investigation report](evaluations/intelligence.md) covers 16 development images, eight separate holdout images and 70 policy questions. Hybrid search reached 87.14% mean Recall@3 versus 62.86% for scoped keyword search. Both methods had the claim category available.
+
 ## What the evaluation changed
 
 OCR is the default. On the same 32 synthetic images, a vision model recovered two receipt numbers OCR missed, but also supplied amounts on both receipts with cropped totals. The workflow preserves the employee's request separately, compares model evidence with OCR and sends unresolved conflicts to review.
@@ -18,10 +26,12 @@ OCR is the default. On the same 32 synthetic images, a vision model recovered tw
 | Median extraction time | 225.5 ms · 2,369.5 ms · 1,927 ms respectively |
 | Exact line-item matches from OCR | 73/82 reference items · 0.936 F1 |
 | Recall@3 across 70 policy questions | BM25 60.71% · BGE-small **92.14%** |
-| Employee API, 36 live OCR submissions | 36 paused for independent review |
+| Live OCR API with synthetic enterprise records | **14/32 automatically approved** vs 0/32 without records |
+| Required-review cases incorrectly approved | 0/17 in both runs |
+| Earlier Phase 9 API baseline, 36 live OCR submissions | 36 paused for independent review |
 | Same inputs with simulated verified business facts | 6 eligible approved · 30 requiring review paused |
 
-Both paths restored all 36 states after reopening. The employee API has no trusted enterprise verification feed. Its review rate is intentional. The internal test demonstrates how the system behaves if verified facts are available. [Methods, failure cases and raw records](evaluations/phase9.md) explain the denominators.
+The [paired API benchmark](evaluations/automation.md) cleared 14 of 15 eligible purchases. One blurred receipt needed review. Its 32 scenarios are separate from the [Phase 9 recovery study](evaluations/phase9.md) and extraction benchmark.
 
 ## How it works
 
@@ -30,7 +40,8 @@ flowchart LR
   UI["React + TypeScript"] --> API["FastAPI"]
   API --> G["LangGraph + SQLite checkpoints"]
   G --> E["OCR / local model / replay"]
-  E --> C["Parallel policy, risk and budget checks"]
+  E --> M["Match OCR to posted transaction and business authorization"]
+  M --> C["Parallel policy, risk and budget checks"]
   C --> L["Transactional assessment"]
   L -->|"Review required"| H["Human interrupt"]
   H -->|"Correct evidence"| C
@@ -41,12 +52,14 @@ flowchart LR
 
 - **Evidence.** OpenCV preprocessing and Tesseract read receipts. Optional LangChain and Ollama adapters return structured headers. A replay fixture provides a repeatable demo without inference.
 - **Policy and money.** Versioned Python rules apply independently of retrieval. The ledger uses integer minor units, currency-specific monthly budgets, transactional rechecks, idempotent writes and expiring reservations.
-- **Review.** Reviewers inspect discrepancies, ask for clarification, correct evidence and explicitly decide. A correction reruns checks. A Google ADK agent supports four fixed, read-only questions about flags, related claims, policy and hypothetical spending.
+- **Review.** Reviewers inspect discrepancies, ask for clarification, correct evidence and explicitly decide. A correction reruns checks. A read-only Google ADK agent combines scoped evidence and cited policy in a reviewer brief.
 - **Observability.** The six views cover overview, submission, investigation, review queue, workflow inspector and AI evaluation. The evaluation view separates recorded benchmarks from current outcomes.
 
-See [system boundaries, graph routes and recovery sequence](docs/architecture.md).
+See [system boundaries, graph routes and recovery sequence](docs/architecture.md) and [independent approval and Finance exceptions](docs/review-controls.md).
 
 ## Run locally
+
+[Ubuntu setup, checkpoint recovery and workload results](docs/release.md) · [Windows and Linux CI](.github/workflows/verify.yml)
 
 Tested on Windows with PowerShell, Python 3.13.17 with pip, Node 26.13.1, npm 11.20.0 and Chrome. Use the repository root throughout. Initial setup downloads dependencies and verified model assets. No paid API key, Google account or hosted service is required.
 
@@ -69,19 +82,23 @@ The smoke test uses temporary data and recorded OCR. It submits a receipt, reope
 & $py -m alembic upgrade head
 & $py -m pipelines.generation.history --seed 42 --as-of 2026-12-01
 & $py -m alembic check
+& $py -m pipelines.generation.enterprise --as-of 2026-12-18
 & $py -m pipelines.setup_ocr
+npm.cmd --prefix pipelines/tesseract ci --ignore-scripts
 & $py -m pipelines.policies
-if (!(Test-Path data/api-keys.json)) { & $py -m backend.api }
+& $py -m backend.api
 npm.cmd --prefix frontend ci
 npm.cmd --prefix frontend run build
 ```
+
+Live OCR prefers native Tesseract. If Windows blocks the Python extension, the pipeline automatically runs the local Tesseract.js WebAssembly build through Node.js. Both use the same English weights. The fallback sends PNG bytes through a local pipe, starts one process per image and times out after 30 seconds. It needs no network access after setup. Its startup cost and recognition results may differ from the native benchmark.
 
 The seed creates 50 employees, 520 budget buckets and 2,581 historical claims. Historical rows support reporting and risk checks. Only submissions through the workflow have inspectable receipts and traces. The setup verifies English OCR weights and the BGE-small ONNX files before indexing both policy versions.
 
 ### 3. Start FastAPI
 
 ```powershell
-& .\.tools\py313\Scripts\python.exe -m uvicorn backend.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+& .\.tools\py313\Scripts\python.exe -m uvicorn backend.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
 Open [the dashboard](http://127.0.0.1:8000/app/) or [interactive API docs](http://127.0.0.1:8000/docs). Paste only the relevant token value from the local `data/api-keys.json` file. Keys are kept in tab memory. Reloading signs you out. Use the dashboard refresh button to fetch changes.
@@ -91,6 +108,12 @@ Open [the dashboard](http://127.0.0.1:8000/app/) or [interactive API docs](http:
 3. **Manager.** Inspect the trace and reject the mismatch with a reason. The submitted amount is immutable. For an approval demo use the isolated smoke test or browser tests, which avoid prior duplicate submissions.
 
 Replay uses recorded headers for exact image hashes and the recorded transaction date as the synthetic submission date. Live OCR uses the current submission date. For optional text and vision inference, see [local model setup](docs/local-models.md) and set `$env:EXPENSE_MODE="live"` before starting FastAPI. The text model alias `cloud-base` is a local GGUF import specific to the benchmark machine.
+
+### Try automatic approval
+
+On a fresh demo ledger, use EMP002 and upload `data/enterprise/2026-12-18/R800.png` in live OCR mode. Choose transport, USD 34.64, 18 December 2026 and enter "Client site transfer". EMP001 can inspect the matched transaction and route document in Investigation. A second submission of the same purchase should go to review.
+
+The live server uses the current date. The example requires a submission within 30 days after purchase. Run `python -m evaluations.automation` for a repeatable fixed-date demonstration in isolated ledgers. Keep demo dates within the seeded budgets and policy periods.
 
 ## Reproduce the results
 
@@ -109,7 +132,7 @@ npm.cmd --prefix frontend test
 
 ### Benchmarks
 
-Re-score the bundled header predictions first. For live OCR and decision checks, regenerate synthetic images using Windows fonts Consolas, Arial, Courier New and Segoe UI.
+Re-score the bundled header predictions first. For live OCR and decision checks, regenerate the synthetic images. Windows fonts reproduce the original layouts. Linux can use DejaVu, which may change OCR results.
 
 ```powershell
 & $py -m evaluations.replay evaluations/reports/phase9

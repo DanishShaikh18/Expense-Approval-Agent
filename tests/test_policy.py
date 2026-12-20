@@ -153,3 +153,39 @@ def test_local_semantic(tmp_path: Path) -> None:
         Search(POLICIES[1], tmp_path, encoder)
     if (folder / f"{fingerprint(POLICIES[1])}.npy").exists():
         assert "MEALS-01" in answer(POLICIES, DAY, "How much can diners spend?", folder, encoder)
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("exception", "finance_exception"),
+        ("split", "finance_exception"),
+        ("upgrade", "finance_exception"),
+        ("tip", "finance_exception"),
+        ("business_purpose", "correction_required"),
+        ("asset", "correction_required"),
+        ("currency", "correction_required"),
+        ("it_approved", "correction_required"),
+        ("personal", "excluded"),
+        ("alcohol", "excluded"),
+        ("already_paid", "excluded"),
+        ("private_account", "excluded"),
+    ],
+)
+def test_only_reviewable_deviations_can_receive_exceptions(key: str, expected: str) -> None:
+    from backend.domain.policy import resolution
+
+    claim = Claim(
+        claim_id="C",
+        employee_id="E",
+        category="airfare",
+        amount_minor=100,
+        expense_date=DAY,
+        currency="USD",
+        receipt_sha256="a" * 64,
+    )
+    facts = Facts(submitted=DAY, checks={})
+    for policy in POLICIES:
+        rule = next(r for r in policy.rules if r.fact == key)
+        assert resolution(rule, None, claim, facts) == "missing_verification"
+        assert resolution(rule, True, claim, facts) == expected

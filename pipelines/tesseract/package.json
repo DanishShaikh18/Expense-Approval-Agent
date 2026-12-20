@@ -1,0 +1,7 @@
+{
+  "name": "expense-local-ocr",
+  "private": true,
+  "dependencies": {
+    "tesseract.js": "7.0.0"
+  }
+}

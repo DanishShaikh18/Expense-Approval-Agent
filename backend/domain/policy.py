@@ -145,6 +145,26 @@ class Finding(Contract):
     action: Literal["review", "exclude"]
     citation: str | None = None
     reason: str
+    resolution: Literal[
+        "missing_verification", "correction_required", "excluded", "finance_exception"
+    ] = "correction_required"
+
+
+def resolution(
+    rule: Rule, flag: bool | None, claim: Claim, facts: Facts
+) -> Literal["missing_verification", "correction_required", "excluded", "finance_exception"]:
+    """Only established, explicitly reviewable deviations can go to Finance."""
+    if flag is None:
+        return "missing_verification"
+    if rule.action == "exclude":
+        return "excluded"
+    if (
+        rule.limit
+        or rule.fact in {"exception", "split", "upgrade", "tip"}
+        or (rule.fact == "deadline" and facts.submitted > claim.expense_date)
+    ):
+        return "finance_exception"
+    return "correction_required"
 
 
 def violation(rule: Rule, claim: Claim, evidence: Evidence, facts: Facts) -> bool | None:
@@ -196,6 +216,7 @@ def evaluate(
                     action=rule.action if flag else "review",
                     citation=policy.cite(rule),
                     reason=rule.body() if flag else f"Verification required: {rule.title}",
+                    resolution=resolution(rule, flag, claim, facts),
                 )
             )
     return findings

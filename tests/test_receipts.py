@@ -1,14 +1,17 @@
 import hashlib
 import json
+import subprocess
+import sys
 from pathlib import Path
 from random import Random
+from unittest.mock import patch
 
 import pytest
 from PIL import Image
 
 from evaluations.ocr import summary
 from pipelines.generation.receipts import CATALOG, VARIANTS, generate, render, source, validate
-from pipelines.ocr import engine, parse, preprocess, read
+from pipelines.ocr import WasmEngine, engine, parse, preprocess, read
 
 
 def test_dataset(tmp_path: Path) -> None:
@@ -66,6 +69,32 @@ def test_local_tesseract() -> None:
     with engine(folder) as api:
         assert parse(read(api, img))["total_minor"] == row["evidence"]["total_minor"]
         assert parse(read(api, img.crop((0, 0, img.width, cut))))["total_minor"] is None
+
+
+def test_wasm_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    folder = Path("data/tessdata")
+    if (
+        not (folder / "eng.traineddata").exists()
+        or not Path("pipelines/tesseract/node_modules/tesseract.js").is_dir()
+    ):
+        pytest.skip("Install the local WebAssembly OCR runtime and weights")
+    monkeypatch.setitem(sys.modules, "tesserocr", None)
+    with engine(folder) as api, Image.open("data/fixtures/ocr/R019-clean.png") as image:
+        assert isinstance(api, WasmEngine)
+        assert parse(read(api, preprocess(image)))["total_minor"] == 33349
+
+
+def test_wasm_timeout(tmp_path: Path) -> None:
+    with (
+        patch("pipelines.ocr.subprocess.run", side_effect=subprocess.TimeoutExpired("node", 30)),
+        pytest.raises(RuntimeError, match="Tesseract.js"),
+    ):
+        read(WasmEngine("node", tmp_path), Image.new("RGB", (10, 10)))
+
+
+def test_missing_weights(tmp_path: Path) -> None:
+    with pytest.raises(RuntimeError, match="English weights"), engine(tmp_path):
+        pytest.fail("OCR started without weights")
 
 
 def test_fixture_scoring() -> None:

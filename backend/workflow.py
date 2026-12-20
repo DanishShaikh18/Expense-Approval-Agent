@@ -21,8 +21,8 @@ from langgraph.types import Command, StateSnapshot, interrupt
 from langsmith import tracing_context
 from PIL import Image
 
-from backend import finance
-from backend.ai.extraction import Extractor, reconcile
+from backend import enterprise, finance
+from backend.ai.extraction import Extractor, reconcile, selective
 from backend.core.config import Settings
 from backend.database import schema as db
 from backend.domain.contracts import Claim, Evidence, ReviewDecision
@@ -54,7 +54,10 @@ class State(TypedDict, total=False):
     result: Json
     status: str
     blocked: bool
+    read_only: bool
     attempts: int
+    route: str
+    suggestions: dict[str, str]
     traces: Annotated[list[Json], operator.add]
 
 
@@ -65,7 +68,7 @@ def traced(name: str, node: Callable[[State], Json]) -> Callable[[State], Json]:
         try:
             update = node(state)
         except Exception as exc:
-            LOG.warning(json.dumps(dict(run=state["cid"], node=name, error=type(exc).__name__)))
+            LOG.warning(json.dumps(dict(node=name, error=type(exc).__name__)))
             raise
         metric = dict(
             run=state["cid"],
@@ -76,13 +79,16 @@ def traced(name: str, node: Callable[[State], Json]) -> Callable[[State], Json]:
         )
         if "attempts" in update:
             metric["attempts"] = update["attempts"]
+            metric["route"] = update["route"]
         if "evidence" in update:
             metric["mode"] = state["mode"]
             metric["source"] = update["source"]
             metric["flags"] = json.loads(update["evidence"])["quality_flags"]
         if "status" in update:
             metric["status"] = update["status"]
-        LOG.info(json.dumps(metric))
+        LOG.info(
+            json.dumps({k: v for k, v in metric.items() if k not in {"run", "source", "flags"}})
+        )
         return {**update, "traces": [metric]}
 
     return run
@@ -109,6 +115,8 @@ def replay_evidence(digest: str) -> Evidence:
 def extract(s: State, settings: Settings) -> Json:
     mode = s["mode"]
     attempts = 0
+    route = "extraction_failed" if mode == "selective" else mode
+    suggestions: dict[str, str] = {}
     if mode == "replay":
         evidence = replay_evidence(hashlib.sha256(s["image"]).hexdigest())
     else:
@@ -124,13 +132,25 @@ def extract(s: State, settings: Settings) -> Json:
                     header, attempts, _ = model.extract(image if mode == "vision" else text)
                     evidence = reconcile(header, text)
                 evidence = Evidence.model_validate(evidence.model_dump() | breakdown(text))
+                if mode == "selective":
+                    evidence, route, attempts, suggestions = selective(
+                        settings, image, evidence, text
+                    )
         except (OSError, RuntimeError, ValueError):
             evidence = Evidence(quality_flags=("EXTRACTION_FAILED",))
-    source = mode
+    source = (
+        ("vision:" + settings.vision_model if attempts else "ocr") if mode == "selective" else mode
+    )
     if mode in ("text", "vision"):
         model_name = settings.model if mode == "text" else settings.vision_model
         source = f"{mode}:{model_name}"
-    return dict(evidence=evidence.model_dump_json(), source=source, attempts=attempts)
+    return dict(
+        evidence=evidence.model_dump_json(),
+        source=source,
+        attempts=attempts,
+        route=route,
+        suggestions=suggestions,
+    )
 
 
 class Workflow:
@@ -141,8 +161,20 @@ class Workflow:
         self.policies = load()
         self.lock = RLock()
         self.conn = sqlite3.connect(settings.data_dir / "workflow.sqlite", check_same_thread=False)
-        self.saver = SqliteSaver(self.conn)
-        self.saver.setup()
+        self.isolated: set[str] = set()
+        self.degraded = False
+        try:
+            self.saver = SqliteSaver(self.conn)
+            if self.conn.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                raise sqlite3.DatabaseError("Checkpoint integrity failure")
+            self.saver.setup()
+        except sqlite3.DatabaseError:
+            self.conn.close()
+            self.degraded = True
+            LOG.error("Checkpoint database unavailable; ledger reads only")
+            self.conn = sqlite3.connect(":memory:", check_same_thread=False)
+            self.saver = SqliteSaver(self.conn)
+            self.saver.setup()
         self.graph = self.build()
 
     def close(self) -> None:
@@ -186,6 +218,11 @@ class Workflow:
         parallel = cast(Runnable[State, Json], checks.compile())
 
         def inspect(s: State) -> Json:
+            if s["mode"] in {"ocr", "selective"} and not s["revision"]:
+                c, e, f = unpack(s)
+                with self.engine.connect() as conn:
+                    _, verified = enterprise.resolve(conn, c, e, f.submitted)
+                s = cast(State, {**s, "facts": verified.model_dump_json()})
             data = parallel.invoke(cast(State, {**s, "traces": []}))
             return {k: data[k] for k in ("traces", "policy_checks", "available", "risks")}
 
@@ -202,11 +239,23 @@ class Workflow:
                 f,
                 self.policies,
                 s["source"],
+                use_enterprise=s["mode"] in {"ocr", "selective"},
                 correction=correction,
                 revision=s["revision"],
                 authorized=self.reviewers,
             )
-            return dict(result=result.model_dump(mode="json"), status=result.status, blocked=False)
+            update: Json = dict(
+                result=result.model_dump(mode="json"), status=result.status, blocked=False
+            )
+            if result.enterprise:
+                with self.engine.connect() as conn:
+                    recorded = finance.latest(conn, c.claim_id)
+                if recorded is None:
+                    raise ValueError("Missing enterprise assessment")
+                update["facts"] = Facts.model_validate_json(
+                    json.dumps(recorded["facts"])
+                ).model_dump_json()
+            return update
 
         def review(s: State) -> Json:
             request = interrupt({"claim_id": s["cid"], "revision": s["revision"]})
@@ -239,7 +288,16 @@ class Workflow:
                 "rejected" if d and d.action == "reject" else "approved"
             )
             try:
-                finance.settle(self.engine, s["cid"], outcome, d, authorized=self.reviewers)
+                deferred = finance.settle(
+                    self.engine,
+                    s["cid"],
+                    outcome,
+                    d,
+                    authorized=self.reviewers,
+                    revision=s["revision"],
+                )
+                if deferred:
+                    return dict(status="review", blocked=True, decision="")
             except ValueError:
                 with self.engine.connect() as conn:
                     status = conn.scalar(
@@ -282,10 +340,66 @@ class Workflow:
     def config(self, cid: str) -> RunnableConfig:
         return {"configurable": {"thread_id": cid}}
 
+    def ledger_state(self, cid: str) -> State:
+        """Read committed evidence without constructing a resumable graph."""
+        with self.engine.connect() as conn:
+            details = finance.latest(conn, cid)
+            if not details:
+                raise KeyError(cid)
+            revision = details["revision"]
+            row = conn.execute(sa.select(db.claims).where(db.claims.c.id == cid)).mappings().one()
+            image, digest = conn.execute(
+                sa.select(db.signatures.c.image, db.receipts.c.sha256)
+                .join(db.receipts, db.receipts.c.id == db.signatures.c.receipt_id)
+                .where(db.receipts.c.id == cid)
+            ).one()
+            if hashlib.sha256(image).hexdigest() != digest:
+                raise ValueError("Receipt integrity failure")
+            evidence = conn.scalar(
+                sa.select(db.extractions.c.evidence).where(
+                    db.extractions.c.id == (f"{cid}:{revision}" if revision else cid)
+                )
+            )
+            run = conn.scalar(sa.select(db.runs.c.details).where(db.runs.c.id == cid)) or {}
+        claim = Claim.model_validate(
+            {
+                k: row[k]
+                for k in (
+                    "employee_id",
+                    "amount_minor",
+                    "currency",
+                    "expense_date",
+                    "category",
+                    "note",
+                )
+            }
+            | dict(claim_id=cid, receipt_sha256=digest)
+        )
+        result = finance.Assessment.model_validate(details["assessment"])
+        return State(
+            cid=cid,
+            claim=claim.model_dump_json(),
+            image=image,
+            evidence=json.dumps(evidence),
+            facts=json.dumps(details["facts"]),
+            revision=revision,
+            mode=run.get("mode", "unknown"),
+            status=row["status"],
+            result=details["assessment"],
+            blocked=True,
+            read_only=True,
+            policy_checks=[f["code"] for f in details["findings"]],
+            risks=run.get("risks", []),
+            traces=run.get("traces", []),
+            available=result.before.remaining_minor,
+        )
+
     def state(self, cid: str) -> State:
+        if self.degraded or cid in self.isolated:
+            return self.ledger_state(cid)
         snapshot = self.graph.get_state(self.config(cid))
         if not snapshot.values:
-            raise KeyError(cid)
+            return self.ledger_state(cid)
         return cast(State, snapshot.values)
 
     def drive(self, cid: str, value: Any) -> State:
@@ -337,7 +451,7 @@ class Workflow:
     def start(self, claim: Claim, image: bytes, mode: str, facts: Facts) -> State:
         cid = claim.claim_id
         with self.lock:
-            if mode not in {"text", "vision", "ocr", "replay"}:
+            if mode not in {"text", "vision", "ocr", "replay", "selective"}:
                 raise ValueError("Unsupported mode")
             if mode in {"text", "vision"} and self.settings.mode != "live":
                 raise ValueError("Live extraction disabled")
@@ -345,6 +459,14 @@ class Workflow:
                 replay_evidence(claim.receipt_sha256)
             fingerprint(image, claim.receipt_sha256, Evidence())
             digest = hashlib.sha256((claim.model_dump_json() + mode).encode()).hexdigest()
+            if self.degraded or cid in self.isolated:
+                try:
+                    saved = self.ledger_state(cid)
+                except KeyError:
+                    raise ValueError("Checkpoint unavailable") from None
+                if unpack(saved)[0] != claim or saved["mode"] != mode:
+                    raise ValueError("Claim ID conflict")
+                return saved
             snap = self.graph.get_state(self.config(cid))
             if snap.values:
                 if snap.values["digest"] != digest:
@@ -385,6 +507,8 @@ class Workflow:
     ) -> State:
         with self.lock:
             cid = d.claim_id
+            if self.degraded or cid in self.isolated:
+                raise ValueError("Checkpoint unavailable")
             snap = self.graph.get_state(self.config(cid))
             s = self.state(cid)
             if (
@@ -424,16 +548,43 @@ class Workflow:
 
     def recover(self) -> list[str]:
         with self.lock:
+            with self.engine.connect() as conn:
+                recorded = set(conn.scalars(sa.select(db.signatures.c.receipt_id)))
+            if self.degraded:
+                self.isolated = recorded
+                return []
             finance.recover(self.engine, timedelta(hours=24))
-            ids = [
+            ids = {
                 row[0] for row in self.conn.execute("SELECT DISTINCT thread_id FROM checkpoints")
-            ]
+            }
+            isolated = recorded - ids
             recovered = []
-            for cid in ids:
-                snap = self.graph.get_state(self.config(cid))
-                if snap.next and not snap.interrupts:
-                    self.drive(cid, None)
-                    recovered.append(cid)
-                elif snap.values and "status" in snap.values:
-                    self.sync_run(cid, snap)
+            for cid in sorted(ids):
+                try:
+                    snap = self.graph.get_state(self.config(cid))
+                    if snap.next and not snap.interrupts:
+                        self.drive(cid, None)
+                        recovered.append(cid)
+                    elif snap.values and "status" in snap.values:
+                        if cid not in recorded:
+                            raise ValueError("Missing ledger record")
+                        with self.engine.connect() as conn:
+                            status = conn.scalar(
+                                sa.select(db.claims.c.status).where(db.claims.c.id == cid)
+                            )
+                            details = finance.latest(conn, cid)
+                        if (
+                            not details
+                            or details["revision"] != snap.values["revision"]
+                            or status != snap.values["status"]
+                        ):
+                            raise ValueError("Ledger and checkpoint differ")
+                        self.sync_run(cid, snap)
+                    elif cid in recorded:
+                        isolated.add(cid)
+                except Exception as exc:
+                    # One unreadable thread must not block other employees' recoveries.
+                    isolated.add(cid)
+                    LOG.warning("Isolated checkpoint (%s)", type(exc).__name__)
+            self.isolated = isolated
             return recovered

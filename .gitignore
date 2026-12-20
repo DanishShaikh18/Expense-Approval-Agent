@@ -26,6 +26,7 @@ receipts/
 !/data/policies/us-v*.json
 
 /frontend/node_modules/
+/pipelines/tesseract/node_modules/
 /frontend/dist/
 /frontend/test-results/
 /frontend/playwright-report/

@@ -17,6 +17,7 @@ class Signal(Contract):
     code: str
     reason: str
     related: tuple[str, ...] = ()
+    resolution: str | None = None
 
 
 def normalize(value: str | None) -> str:

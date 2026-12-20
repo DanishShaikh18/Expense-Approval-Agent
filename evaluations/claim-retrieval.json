@@ -1,0 +1,1909 @@
+{
+  "policy": "us-v2",
+  "summary": {
+    "keyword": {
+      "n": 70,
+      "returned": 114,
+      "relevant": 50,
+      "recall_at_3": 0.6285714285714286,
+      "precision": 0.43859649122807015,
+      "abstentions": 10
+    },
+    "hybrid": {
+      "n": 70,
+      "returned": 87,
+      "relevant": 67,
+      "recall_at_3": 0.8714285714285714,
+      "precision": 0.7701149425287356,
+      "abstentions": 1
+    }
+  },
+  "queries": [
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "What business purpose do I document?",
+      "expected": [
+        "ALL-01"
+      ],
+      "returned": [
+        "ALL-01",
+        "ALL-06",
+        "AIRFARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "What business purpose do I document?",
+      "expected": [
+        "ALL-01"
+      ],
+      "returned": [
+        "ALL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Is an itemized receipt required?",
+      "expected": [
+        "ALL-02"
+      ],
+      "returned": [
+        "ALL-02",
+        "AIRFARE-02",
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Is an itemized receipt required?",
+      "expected": [
+        "ALL-02"
+      ],
+      "returned": [
+        "ALL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Personal spending by family members",
+      "expected": [
+        "ALL-03"
+      ],
+      "returned": [
+        "ALL-03",
+        "ALL-04"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Personal spending by family members",
+      "expected": [
+        "ALL-03"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Corporate card reimbursement",
+      "expected": [
+        "ALL-04"
+      ],
+      "returned": [
+        "ALL-04",
+        "ALL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Corporate card reimbursement",
+      "expected": [
+        "ALL-04"
+      ],
+      "returned": [
+        "ALL-04"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Who verifies manager exceptions?",
+      "expected": [
+        "ALL-05"
+      ],
+      "returned": [
+        "ALL-05"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Who verifies manager exceptions?",
+      "expected": [
+        "ALL-05"
+      ],
+      "returned": [
+        "ALL-05"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Foreign currency conversion",
+      "expected": [
+        "ALL-06"
+      ],
+      "returned": [
+        "ALL-06",
+        "ALL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Foreign currency conversion",
+      "expected": [
+        "ALL-06"
+      ],
+      "returned": [
+        "ALL-06"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Submission deadline in calendar days",
+      "expected": [
+        "ALL-07"
+      ],
+      "returned": [
+        "ALL-07"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Submission deadline in calendar days",
+      "expected": [
+        "ALL-07"
+      ],
+      "returned": [
+        "ALL-07"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Split purchases to avoid limits",
+      "expected": [
+        "ALL-08"
+      ],
+      "returned": [
+        "ALL-08",
+        "ALL-07",
+        "ALL-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Split purchases to avoid limits",
+      "expected": [
+        "ALL-08"
+      ],
+      "returned": [
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Meal allowance per attendee",
+      "expected": [
+        "MEALS-01"
+      ],
+      "returned": [
+        "MEALS-01",
+        "MEALS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Meal allowance per attendee",
+      "expected": [
+        "MEALS-01"
+      ],
+      "returned": [
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Can I expense beer and wine?",
+      "expected": [
+        "MEALS-02"
+      ],
+      "returned": [
+        "MEALS-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Can I expense beer and wine?",
+      "expected": [
+        "MEALS-02"
+      ],
+      "returned": [
+        "MEALS-02",
+        "ALL-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Guest list for group meals",
+      "expected": [
+        "MEALS-03"
+      ],
+      "returned": [
+        "MEALS-03",
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "meals",
+      "question": "Guest list for group meals",
+      "expected": [
+        "MEALS-03"
+      ],
+      "returned": [
+        "MEALS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "meals",
+      "question": "What percent gratuity is allowed?",
+      "expected": [
+        "MEALS-04"
+      ],
+      "returned": [
+        "MEALS-04",
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "meals",
+      "question": "What percent gratuity is allowed?",
+      "expected": [
+        "MEALS-04"
+      ],
+      "returned": [
+        "MEALS-04",
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "Accommodation limit per night",
+      "expected": [
+        "HOTEL-01"
+      ],
+      "returned": [
+        "HOTEL-01",
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "Accommodation limit per night",
+      "expected": [
+        "HOTEL-01"
+      ],
+      "returned": [
+        "HOTEL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "What dates are needed on a hotel folio?",
+      "expected": [
+        "HOTEL-02"
+      ],
+      "returned": [
+        "HOTEL-02",
+        "ALL-02",
+        "ALL-07"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "What dates are needed on a hotel folio?",
+      "expected": [
+        "HOTEL-02"
+      ],
+      "returned": [
+        "HOTEL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "Can I expense the minibar?",
+      "expected": [
+        "HOTEL-03"
+      ],
+      "returned": [
+        "HOTEL-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "hotel",
+      "question": "Can I expense the minibar?",
+      "expected": [
+        "HOTEL-03"
+      ],
+      "returned": [
+        "HOTEL-03",
+        "ALL-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Flight ticket limit",
+      "expected": [
+        "AIRFARE-01"
+      ],
+      "returned": [
+        "AIRFARE-01",
+        "AIRFARE-03",
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Flight ticket limit",
+      "expected": [
+        "AIRFARE-01"
+      ],
+      "returned": [
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Is premium economy standard?",
+      "expected": [
+        "AIRFARE-02"
+      ],
+      "returned": [
+        "AIRFARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Is premium economy standard?",
+      "expected": [
+        "AIRFARE-02"
+      ],
+      "returned": [
+        "AIRFARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Ticket confirmation and itinerary",
+      "expected": [
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "AIRFARE-03",
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "airfare",
+      "question": "Ticket confirmation and itinerary",
+      "expected": [
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "AIRFARE-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Taxi fare and toll limits",
+      "expected": [
+        "TRANSPORT-01"
+      ],
+      "returned": [
+        "TRANSPORT-01",
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Taxi fare and toll limits",
+      "expected": [
+        "TRANSPORT-01"
+      ],
+      "returned": [
+        "TRANSPORT-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Commuting to the workplace",
+      "expected": [
+        "TRANSPORT-02"
+      ],
+      "returned": [
+        "TRANSPORT-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Commuting to the workplace",
+      "expected": [
+        "TRANSPORT-02"
+      ],
+      "returned": [
+        "TRANSPORT-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Pickup and destination records",
+      "expected": [
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "transport",
+      "question": "Pickup and destination records",
+      "expected": [
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "software",
+      "question": "Software subscription limits",
+      "expected": [
+        "SOFTWARE-01"
+      ],
+      "returned": [
+        "SOFTWARE-01",
+        "SOFTWARE-03",
+        "SOFTWARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "software",
+      "question": "Software subscription limits",
+      "expected": [
+        "SOFTWARE-01"
+      ],
+      "returned": [
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "software",
+      "question": "IT security approval for software",
+      "expected": [
+        "SOFTWARE-02"
+      ],
+      "returned": [
+        "SOFTWARE-02",
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "software",
+      "question": "IT security approval for software",
+      "expected": [
+        "SOFTWARE-02"
+      ],
+      "returned": [
+        "SOFTWARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "software",
+      "question": "Subscriptions on personal accounts",
+      "expected": [
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "SOFTWARE-03",
+        "ALL-03",
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "software",
+      "question": "Subscriptions on personal accounts",
+      "expected": [
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "SOFTWARE-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "training",
+      "question": "Workshop registration limit",
+      "expected": [
+        "TRAINING-01"
+      ],
+      "returned": [
+        "TRAINING-01",
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "training",
+      "question": "Workshop registration limit",
+      "expected": [
+        "TRAINING-01"
+      ],
+      "returned": [
+        "TRAINING-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "training",
+      "question": "Learning authorization before enrollment",
+      "expected": [
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02",
+        "ALL-05"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "training",
+      "question": "Learning authorization before enrollment",
+      "expected": [
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "supplies",
+      "question": "Office supplies allowance",
+      "expected": [
+        "SUPPLIES-01"
+      ],
+      "returned": [
+        "SUPPLIES-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "supplies",
+      "question": "Office supplies allowance",
+      "expected": [
+        "SUPPLIES-01"
+      ],
+      "returned": [
+        "SUPPLIES-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "supplies",
+      "question": "Durable hardware procurement",
+      "expected": [
+        "SUPPLIES-02"
+      ],
+      "returned": [
+        "SUPPLIES-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "supplies",
+      "question": "Durable hardware procurement",
+      "expected": [
+        "SUPPLIES-02"
+      ],
+      "returned": [
+        "SUPPLIES-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "events",
+      "question": "Convention admission limit",
+      "expected": [
+        "EVENTS-01"
+      ],
+      "returned": [
+        "EVENTS-01",
+        "ALL-08"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "events",
+      "question": "Convention admission limit",
+      "expected": [
+        "EVENTS-01"
+      ],
+      "returned": [
+        "EVENTS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "events",
+      "question": "Do conferences need an agenda?",
+      "expected": [
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-02",
+        "ALL-07",
+        "EVENTS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "events",
+      "question": "Do conferences need an agenda?",
+      "expected": [
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "literal",
+      "category": "events",
+      "question": "Sightseeing excursions",
+      "expected": [
+        "EVENTS-03"
+      ],
+      "returned": [
+        "EVENTS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "literal",
+      "category": "events",
+      "question": "Sightseeing excursions",
+      "expected": [
+        "EVENTS-03"
+      ],
+      "returned": [
+        "EVENTS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "How do I explain why this helped our company?",
+      "expected": [
+        "ALL-01"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "How do I explain why this helped our company?",
+      "expected": [
+        "ALL-01"
+      ],
+      "returned": [
+        "ALL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I lost the bill but have a bank transaction screenshot",
+      "expected": [
+        "ALL-02"
+      ],
+      "returned": [
+        "AIRFARE-01",
+        "ALL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I lost the bill but have a bank transaction screenshot",
+      "expected": [
+        "ALL-02"
+      ],
+      "returned": [
+        "ALL-02",
+        "ALL-04"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "My spouse came along on the trip",
+      "expected": [
+        "ALL-03"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "My spouse came along on the trip",
+      "expected": [
+        "ALL-03"
+      ],
+      "returned": [
+        "AIRFARE-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "The vendor returned my money after I filed",
+      "expected": [
+        "ALL-04"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "The vendor returned my money after I filed",
+      "expected": [
+        "ALL-04"
+      ],
+      "returned": [
+        "ALL-04"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "My boss said yes over chat. Is that enough?",
+      "expected": [
+        "ALL-05"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "My boss said yes over chat. Is that enough?",
+      "expected": [
+        "ALL-05"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I paid in euros abroad",
+      "expected": [
+        "ALL-06"
+      ],
+      "returned": [
+        "ALL-04"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I paid in euros abroad",
+      "expected": [
+        "ALL-06"
+      ],
+      "returned": [
+        "ALL-06"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "How long after buying something can I file?",
+      "expected": [
+        "ALL-07"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "How long after buying something can I file?",
+      "expected": [
+        "ALL-07"
+      ],
+      "returned": [
+        "ALL-07"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I put half the charge on each of two invoices",
+      "expected": [
+        "ALL-08"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "I put half the charge on each of two invoices",
+      "expected": [
+        "ALL-08"
+      ],
+      "returned": [
+        "ALL-08",
+        "ALL-04"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "How much can each diner spend at lunch?",
+      "expected": [
+        "MEALS-01"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "How much can each diner spend at lunch?",
+      "expected": [
+        "MEALS-01"
+      ],
+      "returned": [
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Are cocktails covered at a client dinner?",
+      "expected": [
+        "MEALS-02"
+      ],
+      "returned": [
+        "ALL-01"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Are cocktails covered at a client dinner?",
+      "expected": [
+        "MEALS-02"
+      ],
+      "returned": [
+        "MEALS-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Do I need to say who joined me for lunch?",
+      "expected": [
+        "MEALS-03"
+      ],
+      "returned": [
+        "ALL-07",
+        "ALL-02"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Do I need to say who joined me for lunch?",
+      "expected": [
+        "MEALS-03"
+      ],
+      "returned": [
+        "MEALS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Can I leave the waiter a quarter of the bill?",
+      "expected": [
+        "MEALS-04"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "meals",
+      "question": "Can I leave the waiter a quarter of the bill?",
+      "expected": [
+        "MEALS-04"
+      ],
+      "returned": [
+        "MEALS-01",
+        "ALL-04"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "How expensive can my overnight stay be?",
+      "expected": [
+        "HOTEL-01"
+      ],
+      "returned": [
+        "ALL-07"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "How expensive can my overnight stay be?",
+      "expected": [
+        "HOTEL-01"
+      ],
+      "returned": [
+        "HOTEL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "What paperwork proves where I stayed?",
+      "expected": [
+        "HOTEL-02"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "What paperwork proves where I stayed?",
+      "expected": [
+        "HOTEL-02"
+      ],
+      "returned": [
+        "HOTEL-01",
+        "ALL-02",
+        "ALL-04"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "Can I charge a massage to my room?",
+      "expected": [
+        "HOTEL-03"
+      ],
+      "returned": [
+        "HOTEL-03",
+        "HOTEL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "hotel",
+      "question": "Can I charge a massage to my room?",
+      "expected": [
+        "HOTEL-03"
+      ],
+      "returned": [
+        "HOTEL-03",
+        "HOTEL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "What is the maximum I can spend to fly?",
+      "expected": [
+        "AIRFARE-01"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "What is the maximum I can spend to fly?",
+      "expected": [
+        "AIRFARE-01"
+      ],
+      "returned": [
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "May I upgrade my seat on the plane?",
+      "expected": [
+        "AIRFARE-02"
+      ],
+      "returned": [
+        "AIRFARE-01"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "May I upgrade my seat on the plane?",
+      "expected": [
+        "AIRFARE-02"
+      ],
+      "returned": [
+        "AIRFARE-01",
+        "AIRFARE-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "Do I need to show who flew and where?",
+      "expected": [
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "ALL-07",
+        "ALL-02"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "airfare",
+      "question": "Do I need to show who flew and where?",
+      "expected": [
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "AIRFARE-03",
+        "AIRFARE-02",
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "How much can I spend on an Uber?",
+      "expected": [
+        "TRANSPORT-01"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "How much can I spend on an Uber?",
+      "expected": [
+        "TRANSPORT-01"
+      ],
+      "returned": [
+        "TRANSPORT-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "Is the daily drive to the office covered?",
+      "expected": [
+        "TRANSPORT-02"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "Is the daily drive to the office covered?",
+      "expected": [
+        "TRANSPORT-02"
+      ],
+      "returned": [
+        "TRANSPORT-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "What locations should I log after a cab ride?",
+      "expected": [
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-03",
+        "TRANSPORT-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "transport",
+      "question": "What locations should I log after a cab ride?",
+      "expected": [
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-03",
+        "TRANSPORT-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "How much can I pay for a SaaS license?",
+      "expected": [
+        "SOFTWARE-01"
+      ],
+      "returned": [
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "How much can I pay for a SaaS license?",
+      "expected": [
+        "SOFTWARE-01"
+      ],
+      "returned": [
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "Who needs to sign off on a new cloud tool?",
+      "expected": [
+        "SOFTWARE-02"
+      ],
+      "returned": [
+        "SOFTWARE-02",
+        "ALL-07",
+        "ALL-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "Who needs to sign off on a new cloud tool?",
+      "expected": [
+        "SOFTWARE-02"
+      ],
+      "returned": [
+        "SOFTWARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "Can I use my own Gmail for a paid app?",
+      "expected": [
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "ALL-06",
+        "ALL-04"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "software",
+      "question": "Can I use my own Gmail for a paid app?",
+      "expected": [
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "SOFTWARE-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "training",
+      "question": "What can I spend on a coding class?",
+      "expected": [
+        "TRAINING-01"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "training",
+      "question": "What can I spend on a coding class?",
+      "expected": [
+        "TRAINING-01"
+      ],
+      "returned": [
+        "TRAINING-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "training",
+      "question": "Should my boss agree before I sign up to study?",
+      "expected": [
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "training",
+      "question": "Should my boss agree before I sign up to study?",
+      "expected": [
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "supplies",
+      "question": "Can I get the cost of pens and printer paper back?",
+      "expected": [
+        "SUPPLIES-01"
+      ],
+      "returned": [
+        "ALL-03"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "supplies",
+      "question": "Can I get the cost of pens and printer paper back?",
+      "expected": [
+        "SUPPLIES-01"
+      ],
+      "returned": [
+        "SUPPLIES-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "supplies",
+      "question": "I want to buy a laptop for work",
+      "expected": [
+        "SUPPLIES-02"
+      ],
+      "returned": [],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "supplies",
+      "question": "I want to buy a laptop for work",
+      "expected": [
+        "SUPPLIES-02"
+      ],
+      "returned": [
+        "SUPPLIES-01"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "How much may I pay to enter a trade fair?",
+      "expected": [
+        "EVENTS-01"
+      ],
+      "returned": [
+        "EVENTS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "How much may I pay to enter a trade fair?",
+      "expected": [
+        "EVENTS-01"
+      ],
+      "returned": [
+        "EVENTS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "What proof do I send for attending an expo?",
+      "expected": [
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-01",
+        "ALL-08",
+        "ALL-06"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "What proof do I send for attending an expo?",
+      "expected": [
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-01"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "keyword",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "Is the optional tour after the convention covered?",
+      "expected": [
+        "EVENTS-03"
+      ],
+      "returned": [
+        "EVENTS-01"
+      ],
+      "relevant": 0
+    },
+    {
+      "method": "hybrid",
+      "kind": "paraphrase",
+      "category": "events",
+      "question": "Is the optional tour after the convention covered?",
+      "expected": [
+        "EVENTS-03"
+      ],
+      "returned": [
+        "EVENTS-01",
+        "EVENTS-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "meals",
+      "question": "Meal limit and allowed tip percentage",
+      "expected": [
+        "MEALS-01",
+        "MEALS-04"
+      ],
+      "returned": [
+        "MEALS-01",
+        "MEALS-04",
+        "MEALS-03"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "meals",
+      "question": "Meal limit and allowed tip percentage",
+      "expected": [
+        "MEALS-01",
+        "MEALS-04"
+      ],
+      "returned": [
+        "MEALS-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "hotel",
+      "question": "Hotel nightly rate and invoice requirements",
+      "expected": [
+        "HOTEL-01",
+        "HOTEL-02"
+      ],
+      "returned": [
+        "HOTEL-02",
+        "HOTEL-01"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "hotel",
+      "question": "Hotel nightly rate and invoice requirements",
+      "expected": [
+        "HOTEL-01",
+        "HOTEL-02"
+      ],
+      "returned": [
+        "HOTEL-02",
+        "HOTEL-01"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "airfare",
+      "question": "What class can I fly and what proof of travel is needed?",
+      "expected": [
+        "AIRFARE-02",
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "AIRFARE-02",
+        "ALL-07",
+        "AIRFARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "airfare",
+      "question": "What class can I fly and what proof of travel is needed?",
+      "expected": [
+        "AIRFARE-02",
+        "AIRFARE-03"
+      ],
+      "returned": [
+        "AIRFARE-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "airfare",
+      "question": "Receipt requirements and filing deadline",
+      "expected": [
+        "ALL-02",
+        "ALL-07"
+      ],
+      "returned": [
+        "ALL-07",
+        "ALL-02",
+        "AIRFARE-02"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "airfare",
+      "question": "Receipt requirements and filing deadline",
+      "expected": [
+        "ALL-02",
+        "ALL-07"
+      ],
+      "returned": [
+        "ALL-02",
+        "ALL-07"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "software",
+      "question": "Can IT authorize a subscription on my personal email?",
+      "expected": [
+        "SOFTWARE-02",
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "SOFTWARE-03",
+        "ALL-03",
+        "SOFTWARE-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "software",
+      "question": "Can IT authorize a subscription on my personal email?",
+      "expected": [
+        "SOFTWARE-02",
+        "SOFTWARE-03"
+      ],
+      "returned": [
+        "SOFTWARE-03"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "transport",
+      "question": "Taxi fare cap and route documentation",
+      "expected": [
+        "TRANSPORT-01",
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-01",
+        "ALL-01",
+        "ALL-06"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "transport",
+      "question": "Taxi fare cap and route documentation",
+      "expected": [
+        "TRANSPORT-01",
+        "TRANSPORT-03"
+      ],
+      "returned": [
+        "TRANSPORT-01",
+        "TRANSPORT-03"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "events",
+      "question": "Conference registration cost and supporting documents",
+      "expected": [
+        "EVENTS-01",
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-02",
+        "ALL-03",
+        "ALL-01"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "events",
+      "question": "Conference registration cost and supporting documents",
+      "expected": [
+        "EVENTS-01",
+        "EVENTS-02"
+      ],
+      "returned": [
+        "EVENTS-02"
+      ],
+      "relevant": 1
+    },
+    {
+      "method": "keyword",
+      "kind": "multi",
+      "category": "training",
+      "question": "Course price ceiling and who authorizes it",
+      "expected": [
+        "TRAINING-01",
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02",
+        "TRAINING-01",
+        "ALL-05"
+      ],
+      "relevant": 2
+    },
+    {
+      "method": "hybrid",
+      "kind": "multi",
+      "category": "training",
+      "question": "Course price ceiling and who authorizes it",
+      "expected": [
+        "TRAINING-01",
+        "TRAINING-02"
+      ],
+      "returned": [
+        "TRAINING-02",
+        "TRAINING-01"
+      ],
+      "relevant": 2
+    }
+  ]
+}

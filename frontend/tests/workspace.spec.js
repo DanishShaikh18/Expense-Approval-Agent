@@ -37,6 +37,15 @@ test("employee submission, manager review, clarification and durable approval", 
   if (await page.getByText("Ask assistant").count()) {
     await click("Ask assistant");
     await expect(page.getByText(/Source · signals/)).toBeVisible();
+    await page.getByLabel("Question", { exact: true }).selectOption("brief");
+    await click("Ask assistant");
+    await expect(page.locator(".answer")).toContainText("If settled now");
+    await page.getByLabel("Question", { exact: true }).selectOption("policy");
+    await page
+      .getByLabel("Policy question")
+      .fill("Which itinerary is required?");
+    await click("Ask assistant");
+    await expect(page.locator(".answer")).toContainText("us-v1.json#AIRFARE");
   }
   await page.getByLabel("Message").fill("Who was the client?");
   await click("Send message");
@@ -49,6 +58,7 @@ test("employee submission, manager review, clarification and durable approval", 
   await login("m");
   await click("Investigation");
   await page.getByLabel("Review action").selectOption("corrections");
+  await page.locator('input[name="receipt_number"]').fill("654816-19-verified");
   for (const field of [
     "business_purpose",
     "itinerary",
@@ -64,7 +74,9 @@ test("employee submission, manager review, clarification and durable approval", 
       .selectOption(
         ["business_purpose", "itinerary", "itemized"].includes(field)
           ? "yes"
-          : "no",
+          : field === "upgrade"
+            ? "yes"
+            : "no",
       );
   }
   await page
@@ -72,6 +84,25 @@ test("employee submission, manager review, clarification and durable approval", 
     .fill("Verified itinerary and purpose");
   await click("Save and rerun checks");
   await expect(page.getByText(/Revision 1 · Click/)).toBeVisible();
+  await expect(page.getByText(/Material edits by EMP001/)).toBeVisible();
+  await expect(page.locator('option[value="approve"]')).toBeDisabled();
+  await login("f");
+  await click("Investigation");
+  await page.getByLabel("Review action").selectOption("exceptions");
+  await page.getByLabel("Supporting reference").fill("FIN-42");
+  await page.getByRole("checkbox").check();
+  await page
+    .getByLabel("Decision justification")
+    .fill("Approved cabin upgrade with documented authorization");
+  await click("Authorize exceptions");
+  await expect(page.getByText(/Authorized by EMP031/)).toBeVisible();
+  await expect(page.locator('option[value="approve"]')).toBeDisabled();
+  await login("m");
+  await click("Investigation");
+  await expect(page.locator('option[value="approve"]')).toBeDisabled();
+  await login("n");
+  await click("Investigation");
+  await expect(page.getByText(/FIN-42/)).toBeVisible();
   await page.getByLabel("Review action").selectOption("approve");
   await page.getByLabel("Decision justification").fill("Evidence confirmed");
   await click("Confirm approve");
@@ -149,4 +180,33 @@ test("invalid credentials, unsupported upload, budget error, live OCR and reject
     .fill("Receipt amount did not match");
   await button("Confirm reject").click();
   await expect(page.locator(".badge")).toHaveText("rejected");
+});
+
+test("verified employee transaction settles without a reviewer", async ({
+  page,
+}) => {
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).first().click();
+  await page.goto("/app/");
+  await page.getByLabel("Local access key").fill("e".repeat(40));
+  await click("Open workspace");
+  await click("New expense");
+  await page
+    .getByLabel("Receipt image")
+    .setInputFiles(process.env.TRANSPORT_IMAGE);
+  await page.getByLabel("Extraction mode").selectOption("selective");
+  await page.getByLabel("Amount").fill("34.64");
+  await page.getByLabel("Category").selectOption("transport");
+  await page.getByLabel("Expense date").fill("2026-12-18");
+  await page.getByLabel("Business purpose").fill("Client site transfer");
+  await click("Submit claim");
+  await expect(page.locator(".badge")).toHaveText("approved");
+  await expect(page.getByText("Enterprise records")).toHaveCount(0);
+  await page.goto("/app/");
+  await page.getByLabel("Local access key").fill("m".repeat(40));
+  await click("Open workspace");
+  await click("Investigation");
+  await expect(page.getByText("Enterprise records")).toBeVisible();
+  await expect(page.getByText("matched", { exact: true })).toBeVisible();
+  await expect(page.getByText(/AUTH-20261218/)).toBeVisible();
 });

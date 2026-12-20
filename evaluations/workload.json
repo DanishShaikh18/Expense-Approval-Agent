@@ -1,0 +1,65 @@
+{
+  "ocr": "PyTessBaseAPI",
+  "bursts": [
+    {
+      "clients": 1,
+      "unique_ids": 1,
+      "retries": 0,
+      "competition": false,
+      "approved": 1,
+      "open_holds": 0,
+      "requests_per_second": 4.82,
+      "p50_ms": 207,
+      "p95_ms": 207,
+      "p99_ms": 207
+    },
+    {
+      "clients": 10,
+      "unique_ids": 10,
+      "retries": 0,
+      "competition": false,
+      "approved": 8,
+      "open_holds": 0,
+      "requests_per_second": 5.87,
+      "p50_ms": 866,
+      "p95_ms": 1696,
+      "p99_ms": 1696
+    },
+    {
+      "clients": 25,
+      "unique_ids": 25,
+      "retries": 0,
+      "competition": false,
+      "approved": 8,
+      "open_holds": 0,
+      "requests_per_second": 6.03,
+      "p50_ms": 2180,
+      "p95_ms": 3959,
+      "p99_ms": 4135
+    },
+    {
+      "clients": 50,
+      "unique_ids": 32,
+      "retries": 18,
+      "competition": false,
+      "approved": 14,
+      "open_holds": 0,
+      "requests_per_second": 8.64,
+      "p50_ms": 4274,
+      "p95_ms": 5507,
+      "p99_ms": 5757
+    }
+  ],
+  "budget_race": {
+    "clients": 2,
+    "unique_ids": 2,
+    "retries": 0,
+    "competition": true,
+    "approved": 1,
+    "open_holds": 0,
+    "requests_per_second": 6.0,
+    "p50_ms": 184,
+    "p95_ms": 332,
+    "p99_ms": 332
+  }
+}

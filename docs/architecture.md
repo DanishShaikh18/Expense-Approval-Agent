@@ -11,6 +11,8 @@ flowchart LR
   G <--> CP[("workflow.sqlite<br/>private checkpoints")]
   G --> OCR["Tesseract + OpenCV<br/>header and line parser"]
   G --> LC["LangChain ChatOllama<br/>optional text or vision"]
+  OCR -->|"Selective mode · damaged ID only"| LC
+  LC -. "Unverified suggestion" .-> UI
   LC --> L["Local Ollama"]
   G --> F["Financial service<br/>recheck under write lock"]
   P["Versioned policy JSON"] --> F
@@ -18,11 +20,12 @@ flowchart LR
   API --> Q["Policy search<br/>BM25 or BGE cosine"]
   P --> Q
   Q -. optional clause selection .-> LC
-  API -->|"Manager evidence snapshot"| A["ADK in-memory agent<br/>4 read-only functions"]
+  API -->|"Manager evidence snapshot"| A["ADK in-memory agent<br/>Read-only investigation tools"]
+  Q -->|"Scoped retrieval and source citations"| A
   API --> R["Recorded evaluations"]
 ```
 
-The [API](../backend/api.py) derives the employee from a local secret. Employees see their own claims. Managers can inspect other claims but cannot decide their own. Roles are read at startup. Local keys and files live under the same operating-system account, so this demonstrates authorization logic without isolating users on a shared workstation.
+The [API](../backend/api.py) derives the employee from a local secret. Employees see their own claims. Managers can inspect other claims but cannot decide their own. Manager permissions are revalidated per request. New grants require a restart. Local keys and files live under the same operating-system account, so this demonstrates authorization logic without isolating users on a shared workstation.
 
 The [extraction chain](../backend/ai/extraction.py) receives OCR text or pixels without the requested amount, category, employee note or answer key. Live modes also parse printed line amounts from OCR. A disagreement on the total clears the model amount. Replay matches an image hash against previously recorded OCR headers. It skips inference and does not recreate line items.
 
@@ -31,9 +34,10 @@ The [extraction chain](../backend/ai/extraction.py) receives OCR text or pixels 
 ```mermaid
 flowchart TD
   S["Validate identity, image, budget bucket<br/>and idempotency key"] --> E["Extract independent evidence"]
-  E --> P["Policy preflight"]
-  E --> R["Duplicate and anomaly preflight"]
-  E --> B["Balance preflight"]
+  E --> M["Look up transaction and authorization for live OCR"]
+  M --> P["Policy preflight"]
+  M --> R["Duplicate and anomaly preflight"]
+  M --> B["Balance preflight"]
   P --> J["Join"]
   R --> J
   B --> J
@@ -45,13 +49,14 @@ flowchart TD
   I -->|"Correct evidence + facts<br/>increment revision"| P
   I -->|"Same correction"| R
   I -->|"Same correction"| B
-  I -->|"Independent decision + reason"| D["Validate revision, blockers and budget"]
+  I -->|"Finance records exception for current revision"| I
+  I -->|"Independent decision + reason"| D["Validate revision, roles, findings, grant and budget"]
   D -->|"Blocked"| I
   D -->|"Allowed"| F
   F --> X["Approved or rejected<br/>append audit event"]
 ```
 
-The three correction arrows describe one fan-out. A clarification appends a message while the graph stays paused. A correction cannot change the submitted claim or submission date. Employee requests supply no trusted policy checks. The automatic path is exercised with controlled facts through the internal workflow. It would need an independent verification source in a real organization.
+The three correction arrows describe one fan-out. A clarification appends a message while the graph stays paused. A correction cannot change the submitted claim or submission date. Employee requests supply no trusted policy checks. Live OCR can obtain trusted facts from the [synthetic enterprise feed](../evaluations/automation.md). Assessment repeats the lookup under the ledger write lock. Approval rechecks the record fingerprint and inserts a unique claim-to-transaction link atomically. The other modes still require independent verification.
 
 ## Crash and retry sequence
 
@@ -74,7 +79,7 @@ sequenceDiagram
   G->>L: Recheck and commit once
 ```
 
-The two SQLite files have no shared transaction. The [workflow](../backend/workflow.py) can repeat a node. The [ledger](../backend/finance.py) compares payload digests, uses unique keys and commits related financial changes together. Reusing a claim ID with different content fails. Settlement rechecks funds even after a reviewer approves. Recovery returns abandoned processing holds older than 24 hours to review and repairs missing read models. It cannot recover a lost checkpoint store from the ledger alone.
+The two SQLite files have no shared transaction. The [workflow](../backend/workflow.py) can repeat a node. The [ledger](../backend/finance.py) compares payload digests, uses unique keys and commits related financial changes together. Reusing a claim ID with different content fails. Settlement rechecks funds even after a reviewer approves. Recovery returns abandoned processing holds older than 24 hours to review and repairs missing read models. Missing or damaged checkpoints fall back to read-only committed records. Execution still requires a reconciled checkpoint. See the [recovery procedure and measured workloads](release.md).
 
 ## Tradeoffs worth inspecting
 
@@ -82,4 +87,4 @@ The two SQLite files have no shared transaction. The [workflow](../backend/workf
 - **Search.** The active policy has 31 clauses. Exact cosine over normalized 384-dimensional vectors keeps ranking inspectable. Search supports explanations. Financial evaluation reads every applicable rule regardless of retrieval rank.
 - **Trace privacy.** The inspector shows node timings, attempts, revisions and codes. Images, checkpoints and review details are sensitive. The audit history is application-managed and lacks tamper-proof storage. Synthetic data only.
 - **Risk signals.** Similarity and median-based spending checks suggest investigation. They cannot establish intent. The signature scan grows with receipt history. Use the [matching report](../evaluations/phase6.md) to review thresholds and blind spots.
-- **Assistant scope.** An [ADK custom agent](../backend/investigator.py) selects a function from a fixed topic list. Each call uses an ephemeral session without write tools. This keeps budget simulations separate from actual reservations.
+- **Assistant scope.** The [ADK custom agent](../backend/investigator.py) runs one focused inquiry or assembles an investigation brief. It selects related-claim comparisons when signals contain links and uses date-scoped policy citations. The manager role is rechecked for each investigation. Sessions are ephemeral and budget simulations cannot reserve money. See [evaluation and limitations](../evaluations/intelligence.md).

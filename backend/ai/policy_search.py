@@ -148,3 +148,58 @@ if __name__ == "__main__":
             config if args.llm else None,
         )
     )
+
+
+def claim_search(
+    policy: Policy | None,
+    category: str,
+    codes: list[str],
+    question: str,
+    folder: Path,
+    encoder: Encoder | None,
+) -> tuple[str, list[dict[str, str]]]:
+    """Fuse scoped ranks. A generic semantic nearest neighbour alone is not evidence."""
+    if not policy:
+        return "no_policy", []
+    applicable = {r.id: r for r in policy.rules if r.category in {"all", category}}
+    active = [code for code in dict.fromkeys(codes) if code in applicable]
+    query = question or " ".join([category] + [applicable[k].title for k in active])[:512]
+    try:
+        index = Search(policy, folder, encoder)
+    except (OSError, ValueError, EOFError):
+        index = Search(policy)
+        encoder = None
+    try:
+        lexical = [
+            d.metadata["rule"]
+            for d in index.search(query, "keyword", len(index.docs))
+            if d.metadata["rule"] in applicable
+        ]
+        ordered = lexical
+        if encoder and index.matrix is not None:
+            # Reject weak and off-topic neighbours before fusing lexical and semantic ranks.
+            scores = index.matrix @ encoder.encode([PREFIX + query])[0]
+            floor = max(0.55, float(scores.max()) - 0.045)
+            semantic = [
+                index.docs[i].metadata["rule"]
+                for i in np.argsort(-scores, kind="stable")
+                if scores[i] >= floor and index.docs[i].metadata["rule"] in applicable
+            ]
+            ordered = sorted(
+                semantic,
+                key=lambda key: (
+                    -(
+                        1 / (10 + semantic.index(key))
+                        + (0.25 / (10 + lexical.index(key)) if key in lexical else 0)
+                    )
+                ),
+            )
+        if question and not ordered:
+            return "abstained", []
+        ids = ordered[:3] if question else list(dict.fromkeys(active + ordered[:3]))
+        return ("hybrid" if encoder else "keyword"), [
+            dict(citation=policy.cite(applicable[k]), text=applicable[k].body(), code=k)
+            for k in ids
+        ]
+    finally:
+        index.close()

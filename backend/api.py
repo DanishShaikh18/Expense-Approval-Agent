@@ -1,11 +1,13 @@
 """Single-worker local API. Supply identities through server-managed bearer tokens."""
 
+import asyncio
 import base64
 import hashlib
 import json
+import os
 import secrets
 import sqlite3
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import date
 from importlib.util import find_spec
@@ -23,7 +25,7 @@ from ollama import ResponseError
 from PIL import Image
 from pydantic import Field
 
-from backend.ai.policy_search import answer
+from backend.ai.policy_search import answer, claim_search
 from backend.core.config import Settings
 from backend.dashboard import overview, reports
 from backend.database import schema as db
@@ -38,7 +40,9 @@ from backend.domain.contracts import (
     ReviewDecision,
 )
 from backend.domain.policy import REQUIRED, RISKS, Facts, select
-from backend.finance import balance
+from backend.finance import authorize_exception, balance, latest
+from backend.guard import RequestGuard
+from backend.review import ExceptionRequest, controls, is_manager
 from backend.workflow import Json, State, Workflow, replay_evidence, unpack
 from pipelines.policies import Encoder
 
@@ -51,7 +55,7 @@ class Submission(Contract):
     expense_date: date
     note: str = Field(default="", max_length=2000)
     image_base64: str = Field(min_length=1, max_length=13_333_336)
-    mode: Literal["ocr", "replay", "text", "vision"] = "ocr"
+    mode: Literal["ocr", "replay", "text", "vision", "selective"] = "ocr"
 
 
 class Action(Contract):
@@ -80,7 +84,8 @@ class Question(Contract):
 
 
 class Inquiry(Contract):
-    topic: Literal["flags", "similar", "policy", "budget"]
+    topic: Literal["flags", "similar", "policy", "budget", "brief"]
+    question: str = Field(default="", max_length=512)
     extra_minor: Minor = 0
 
 
@@ -88,6 +93,8 @@ def create_app(
     settings: Settings | None = None,
     engine: sa.Engine | None = None,
     keys: dict[str, str] | None = None,
+    *,
+    today: Callable[[], date] | None = None,
 ) -> FastAPI:
     cfg = settings or Settings()
     ledger = engine if engine is not None else database(cfg.data_dir / "expenses.sqlite")
@@ -107,7 +114,10 @@ def create_app(
         if (
             not tokens
             or len(set(tokens.values())) != len(tokens)
-            or any(len(t) < 32 or not t.isascii() for t in tokens.values())
+            or any(
+                len(t) < 32 or not t.isascii() or not t.isprintable() or " " in t
+                for t in tokens.values()
+            )
         ):
             raise ValueError("Invalid local credential configuration")
         with ledger.connect() as conn:
@@ -128,12 +138,31 @@ def create_app(
                 ledger.dispose()
 
     app = FastAPI(title="Expense Intelligence", lifespan=lifespan)
+    app.add_middleware(RequestGuard)
     security = HTTPBearer(auto_error=False)
 
     def identity(auth: Annotated[HTTPAuthorizationCredentials | None, Depends(security)]) -> str:
         if auth and auth.credentials.isascii():
             for user, token in tokens.items():
                 if secrets.compare_digest(auth.credentials, token):
+                    if keys is None:
+                        try:
+                            current = json.loads(
+                                (cfg.data_dir / "api-keys.json").read_text(encoding="utf8")
+                            )
+                        except (OSError, ValueError):
+                            current = {}
+                        if not isinstance(current, dict) or current.get(user) != token:
+                            break
+                    with ledger.connect() as conn:
+                        if not conn.scalar(
+                            sa.select(db.employees.c.id).where(db.employees.c.id == user)
+                        ):
+                            break
+                        if user in managers and not is_manager(conn, user):
+                            raise HTTPException(
+                                403, "Role changed. Restart the service to reload access."
+                            )
                     return user
         raise HTTPException(401, "Authentication required", headers={"WWW-Authenticate": "Bearer"})
 
@@ -202,16 +231,26 @@ def create_app(
             revision=s["revision"],
             mode=s["mode"],
             evidence=e,
+            route=s.get("route"),
+            suggestions=s.get("suggestions", {}) if user in managers and not s["revision"] else {},
             facts=f if user in managers else None,
+            enterprise=s["result"].get("enterprise") if user in managers else None,
             blocked=s["blocked"],
+            read_only=s.get("read_only", False),
             signals=s["result"]["signals"]
             if user in managers
-            else [{"code": r["code"]} for r in s["result"]["signals"]],
+            else [
+                {"code": r["code"], "resolution": r.get("resolution")}
+                for r in s["result"]["signals"]
+            ],
         )
 
     @app.get("/health")
     def health() -> Json:
-        return {"status": "ready"}
+        return {
+            "status": "degraded" if flow.degraded or flow.isolated else "ready",
+            "isolated": len(flow.isolated),
+        }
 
     @app.get("/session")
     def session(user: User) -> Json:
@@ -248,7 +287,7 @@ def create_app(
                 body.model_dump(exclude={"image_base64", "mode"})
                 | {"employee_id": user, "receipt_sha256": hashlib.sha256(data).hexdigest()}
             )
-            submitted = date.today()
+            submitted = today() if today else date.today()
             if body.mode == "replay":
                 submitted = replay_evidence(claim.receipt_sha256).transaction_date or submitted
             state = flow.start(claim, data, body.mode, Facts(submitted=submitted, checks={}))
@@ -264,17 +303,21 @@ def create_app(
     ) -> list[Json]:
         c = db.claims.c
         reviewed = sa.exists().where(db.reviews.c.claim_id == c.id)
-        query = sa.select(
-            c.id,
-            c.employee_id,
-            c.status,
-            c.amount_minor,
-            c.currency,
-            c.category,
-            c.expense_date,
-            reviewed.label("reviewed"),
-            db.runs.c.finished_at,
-        ).join(db.runs, db.runs.c.claim_id == c.id)
+        query = (
+            sa.select(
+                c.id,
+                c.employee_id,
+                c.status,
+                c.amount_minor,
+                c.currency,
+                c.category,
+                c.expense_date,
+                reviewed.label("reviewed"),
+                db.runs.c.finished_at,
+            )
+            .outerjoin(db.runs, db.runs.c.claim_id == c.id)
+            .where(sa.exists().where(db.signatures.c.receipt_id == c.id))
+        )
         if user not in managers:
             query = query.where(c.employee_id == user)
         if status:
@@ -301,6 +344,9 @@ def create_app(
 
     @app.get("/claims/{cid}/progress")
     def progress(cid: Identifier, user: User) -> Json:
+        if flow.degraded or cid in flow.isolated:
+            access(cid, user)
+            return {"stage": "reconciliation_required"}
         snapshot = flow.graph.get_state(flow.config(cid))
         values = snapshot.values
         if (
@@ -314,6 +360,8 @@ def create_app(
     def clarify(cid: Identifier, body: Action, user: User) -> Json:
         with flow.lock:
             s = access(cid, user)
+            if s.get("read_only"):
+                raise HTTPException(409, "Checkpoint reconciliation required")
             owner = unpack(s)[0].employee_id == user
             if s["status"] != "review" or body.revision != s["revision"]:
                 raise HTTPException(409, "Review changed. Refresh the claim.")
@@ -377,10 +425,21 @@ def create_app(
 
     @app.get("/claims/{cid}/context")
     def context(cid: Identifier, user: Manager) -> Json:
-        claim, _, _ = unpack(access(cid, user))
+        state = access(cid, user)
+        claim, _, _ = unpack(state)
         policy = select(flow.policies, claim.expense_date)
         rules = [r for r in policy.rules if r.category in ("all", claim.category)] if policy else []
         with ledger.connect() as conn:
+            details = latest(conn, cid)
+            if not details or details["revision"] != state["revision"]:
+                raise HTTPException(409, "Review changed. Refresh the claim.")
+            gate = controls(conn, cid, details, user)
+            if gate["grant"] and gate["grant"]["actor"] not in managers:
+                gate["reasons"].append("Finance reviewer disabled. Reassess this claim")
+            if state.get("read_only"):
+                gate["reasons"].append("Checkpoint reconciliation required")
+            if state.get("read_only") or state["status"] != "review":
+                gate["can_authorize"] = False
             reviews = (
                 conn.execute(
                     sa.select(db.reviews)
@@ -391,6 +450,7 @@ def create_app(
                 .all()
             )
         return dict(
+            controls=gate,
             reviews=[dict(r) for r in reviews],
             rules=[dict(citation=policy.cite(r), text=r.body(), title=r.title) for r in rules]
             if policy
@@ -408,6 +468,23 @@ def create_app(
             snap = balance(conn, dept, claim)
             return dict(**snap.model_dump(), remaining_minor=snap.remaining_minor)
 
+    def scoped_rules(
+        claim: Claim, codes: list[str], question: str
+    ) -> tuple[str, list[dict[str, str]]]:
+        nonlocal encoder
+        policy = select(flow.policies, claim.expense_date)
+        folder = cfg.data_dir / "bge"
+        if (folder / "model.onnx").is_file() and (folder / "tokenizer.json").is_file():
+            try:
+                if encoder is None:
+                    encoder = Encoder(folder)
+                return claim_search(policy, claim.category, codes, question, folder, encoder)
+            except Exception:
+                # ONNX providers raise multiple unrelated native exception types.
+                # Retry the same date/category scope with deterministic FTS only.
+                encoder = None
+        return claim_search(policy, claim.category, codes, question, folder, None)
+
     @app.post("/claims/{cid}/investigate")
     async def investigate_claim(cid: Identifier, body: Inquiry, user: Manager) -> Json:
         s = access(cid, user)
@@ -415,16 +492,71 @@ def create_app(
             from backend.investigator import investigate
         except ImportError as exc:
             raise HTTPException(503, "Install the assistant extra") from exc
-        source = {"budget": "budget", "policy": "context"}.get(body.topic, "signals")
-        evidence: Json
-        if source == "signals":
-            evidence = {"signals": s["result"]["signals"]}
-        elif source == "context":
-            evidence = {"rules": context(cid, user)["rules"]}
-        else:
-            evidence = {**budget(cid, user), "extra_minor": body.extra_minor}
+        with ledger.connect() as conn:
+            if not is_manager(conn, user):
+                raise HTTPException(403, "Reviewer access required")
+        if body.question and body.topic != "policy":
+            raise HTTPException(422, "Questions must use the policy tool")
+        source = {"budget": "budget", "policy": "context", "brief": "context"}.get(
+            body.topic, "signals"
+        )
+        evidence: Json = {}
+        signals = s["result"]["signals"]
+        if body.topic in ("brief", "flags", "similar"):
+            evidence["signals"] = signals
+        if body.topic in ("brief", "similar"):
+            current_claim = unpack(s)[0]
+            related = sorted({cid for signal in signals for cid in signal.get("related", [])})[:10]
+            claims = db.claims.c
+            with ledger.connect() as conn:
+                linked = conn.execute(
+                    sa.select(
+                        claims.id,
+                        claims.category,
+                        claims.amount_minor,
+                        claims.currency,
+                        claims.status,
+                        claims.expense_date,
+                    )
+                    .where(claims.id.in_(related))
+                    .order_by(claims.id)
+                ).mappings()
+                evidence.update(
+                    requested=current_claim.amount_minor,
+                    currency=current_claim.currency,
+                    linked=[
+                        dict(row) | {"expense_date": row["expense_date"].isoformat()}
+                        for row in linked
+                    ],
+                )
+        if body.topic in ("brief", "budget"):
+            evidence.update(budget(cid, user), extra_minor=body.extra_minor)
+        if body.topic in ("brief", "policy"):
+            c, e, _ = unpack(s)
+            method, rules = await asyncio.to_thread(
+                scoped_rules, c, [signal["code"] for signal in signals], body.question
+            )
+            evidence.update(retrieval=method, rules=rules)
+            if body.topic == "brief":
+                gate = context(cid, user)["controls"]
+                evidence.update(
+                    status=s["status"],
+                    requested=c.amount_minor,
+                    printed=e.total_minor,
+                    printed_currency=e.currency,
+                    editors=gate["editors"],
+                    exceptions=gate["exceptions"],
+                    reasons=gate["reasons"],
+                )
+        report, tools = await investigate(body.topic, evidence)
+        current = access(cid, user)
+        if (current["revision"], current["status"]) != (s["revision"], s["status"]):
+            raise HTTPException(409, "Claim changed during investigation")
         return dict(
-            answer=await investigate(body.topic, evidence),
+            answer=report,
+            tools=tools,
+            retrieval=evidence.get("retrieval"),
+            citations=[r["citation"] for r in evidence.get("rules", [])],
             source=source,
             revision=s["revision"],
             claim_id=cid,
@@ -432,6 +564,8 @@ def create_app(
 
     def act(cid: str, user: str, body: Action) -> Json:
         state = access(cid, user)
+        if state.get("read_only"):
+            raise HTTPException(409, "Checkpoint reconciliation required")
         if unpack(state)[0].employee_id == user:
             raise HTTPException(403, "Independent review required")
         decision = ReviewDecision(
@@ -445,8 +579,27 @@ def create_app(
         else:
             result = flow.resume(decision, body.revision)
         if result.get("blocked"):
-            raise HTTPException(409, "Resolve outstanding findings before approval")
+            reasons = context(cid, user)["controls"]["reasons"]
+            raise HTTPException(
+                409, ". ".join(reasons) or "Approval blocked. Refresh and check available funds."
+            )
         return view(result, user)
+
+    @app.post("/claims/{cid}/exceptions")
+    def exception(cid: Identifier, body: ExceptionRequest, user: Manager) -> Json:
+        with flow.lock:
+            state = access(cid, user)
+            if (
+                state.get("read_only")
+                or state["status"] != "review"
+                or state["revision"] != body.revision
+            ):
+                raise HTTPException(409, "Review changed. Refresh the claim.")
+            try:
+                authorize_exception(ledger, cid, user, body, authorized=managers)
+            except PermissionError as exc:
+                raise HTTPException(403, "Independent Finance manager required") from exc
+            return context(cid, user)
 
     @app.post("/claims/{cid}/corrections")
     def correct(cid: Identifier, body: Correction, user: Manager) -> Json:
@@ -458,7 +611,8 @@ def create_app(
 
     @app.post("/recover")
     def recover(user: Manager) -> Json:
-        return {"resumed": flow.recover()}
+        resumed = flow.recover()
+        return {"resumed": resumed, "isolated": sorted(flow.isolated), "degraded": flow.degraded}
 
     @app.post("/policies/search")
     def search(body: Question, user: User) -> Json:
@@ -484,8 +638,22 @@ def create_app(
     return app
 
 
+def provision(target: Path) -> None:
+    """Preserve existing local tokens when adding the second manager and Finance."""
+    keys = json.loads(target.read_text(encoding="utf8")) if target.exists() else {}
+    if not isinstance(keys, dict):
+        raise ValueError("Invalid credentials file")
+    for emp in ("EMP001", "EMP002", "EMP003", "EMP011", "EMP031"):
+        keys.setdefault(emp, secrets.token_urlsafe(32))
+    temp = target.with_name("api-keys.json." + secrets.token_hex(8) + ".tmp")
+    with os.fdopen(
+        os.open(temp, os.O_WRONLY | os.O_EXCL | os.O_CREAT, 0o600), "w", encoding="utf8"
+    ) as file:
+        json.dump(keys, file)
+    temp.replace(target)
+
+
 if __name__ == "__main__":
     target = Settings().data_dir / "api-keys.json"
-    with target.open("x", encoding="utf8") as file:
-        json.dump({emp: secrets.token_urlsafe(32) for emp in ("EMP001", "EMP002", "EMP003")}, file)
-    print("Created local demo credentials in", target)
+    provision(target)
+    print("Local demo credentials ready in", target)
