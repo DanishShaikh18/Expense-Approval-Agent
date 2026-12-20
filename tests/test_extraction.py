@@ -93,7 +93,7 @@ def test_no_cloud_or_empty_call() -> None:
 
 
 def test_recorded_benchmarks_are_paired() -> None:
-    scores = replay(Path("evaluations/reports/phase4"))
+    scores = replay(Path("evaluations/reports/phase9"))
     assert set(scores) == {"ocr", "text", "vision"}
     for result in scores.values():
         assert result["n"] == 32

@@ -59,7 +59,7 @@ See [system boundaries, graph routes and recovery sequence](docs/architecture.md
 
 ## Run locally
 
-[Ubuntu setup, checkpoint recovery and workload results](docs/release.md) · [Windows and Linux CI](.github/workflows/verify.yml)
+[Checkpoint recovery and workload results](docs/release.md) · [CI](.github/workflows/verify.yml)
 
 Tested on Windows with PowerShell, Python 3.13.17 with pip, Node 26.13.1, npm 11.20.0 and Chrome. Use the repository root throughout. Initial setup downloads dependencies and verified model assets. No paid API key, Google account or hosted service is required.
 
@@ -132,7 +132,7 @@ npm.cmd --prefix frontend test
 
 ### Benchmarks
 
-Re-score the bundled header predictions first. For live OCR and decision checks, regenerate the synthetic images. Windows fonts reproduce the original layouts. Linux can use DejaVu, which may change OCR results.
+Re-score the bundled predictions first. The live benchmarks use Windows fonts to render synthetic receipts.
 
 ```powershell
 & $py -m evaluations.replay evaluations/reports/phase9
@@ -146,7 +146,7 @@ $env:OMP_THREAD_LIMIT = "1"
 
 The last command uses bundled predictions for the header comparison only. It performs live OCR for both decision routes and checks citation fidelity. It verifies paired image hashes. Different font versions can change rendered files. For a fully live comparison, run [all three extractors](docs/local-models.md) on the newly generated images, then run `& $py -m evaluations.end_to_end` without the flag.
 
-The new decision report goes to `data/end-to-end.json`. Retrieval and duplicate commands refresh their individual JSON files in `evaluations/reports/`. The dashboard reads the published [Phase 9 snapshots](evaluations/reports/phase9) and [decision report](evaluations/reports/end-to-end.json). Local reruns leave these snapshots unchanged.
+Local benchmark outputs go to `data/`. The dashboard reads the published [snapshots](evaluations/reports/phase9) and [decision report](evaluations/reports/end-to-end.json).
 
 ## Scope and limits
 
@@ -155,4 +155,4 @@ The new decision report goes to `data/end-to-end.json`. Retrieval and duplicate 
 - The seeded ledger uses USD and covers December 2025 through December 2026 budget periods. Missing budget configuration blocks submission. The fictional policies end after December 2026. Receipt templates, merchants and query labels are synthetic.
 - The ADK assistant uses deterministic function tools. Similarity flags are investigation leads. No real fraud rate, deployment, customer benefit or production throughput has been measured.
 
-[Financial controls](evaluations/phase6.md) · [Policy retrieval](evaluations/phase5.md) · [Historical Gemini prototype](legacy/README.md)
+[Financial controls](evaluations/phase6.md) · [Policy retrieval](evaluations/phase5.md)

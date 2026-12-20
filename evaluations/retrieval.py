@@ -72,5 +72,7 @@ def benchmark() -> dict[str, Any]:
 
 if __name__ == "__main__":
     result = benchmark()
-    (HERE / "reports" / "retrieval.json").write_text(json.dumps(result, indent=2), encoding="utf8")
+    (Settings().data_dir / "retrieval.json").write_text(
+        json.dumps(result, indent=2), encoding="utf8"
+    )
     print(result["summary"])

@@ -103,7 +103,7 @@ def unpack(s: State) -> tuple[Claim, Evidence, Facts]:
 
 
 def replay_evidence(digest: str) -> Evidence:
-    records = json.loads((ROOT / "evaluations/reports/phase4/compare-ocr.json").read_text())[
+    records = json.loads((ROOT / "evaluations/reports/phase9/compare-ocr.json").read_text())[
         "records"
     ]
     record = next((r for r in records if r["sha256"] == digest), None)

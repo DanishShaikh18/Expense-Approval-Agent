@@ -4,14 +4,14 @@
 
 ## Results
 
-Each method ranked the same 31 sections of the fictional US reimbursement policy v2 for the same [70 questions](policy_queries.tsv). See [per-query rankings and measurements](reports/retrieval.json).
+Each method ranked the same 31 sections of the fictional US reimbursement policy v2 for the same [70 questions](policy_queries.tsv). See [per-query rankings and measurements](reports/phase9/retrieval.json).
 
 | Metric | SQLite FTS5 BM25 | BGE-small-en-v1.5 |
 |---|---:|---:|
 | Recall@1 | 55.71% | 81.43% |
 | Recall@3 | 60.71% | 92.14% |
 | Mean reciprocal rank | 0.6310 | 0.9107 |
-| Median lookup | 0.0815 ms | 12.683 ms |
+| Median lookup | 0.085 ms | 13.8595 ms |
 | Literal Recall@3 (31 questions) | 100% | 100% |
 | Paraphrase Recall@3 (31 questions) | 19.35% | 83.87% |
 | Multiple rules Recall@3 (8 questions) | 68.75% | 93.75% |

@@ -9,7 +9,7 @@ The [evaluation](duplicates.py) compares each transformed image and intentional 
 | Development | 70/70 | 5,530/5,530 | 6 |
 | Held out | 18/18 | 1,422/1,422 | 2 |
 
-[Recorded counts](reports/duplicates.json) cover 7,040 pairs, not 7,040 independent expenses. The reference library necessarily contains the original for each transformed query. These examples have distinctive generated transaction numbers. Lookalike purchases from a recurring merchant, missing identifiers and adversarial edits need separate real-world evaluation. Scores measure reuse detection, not fraudulent intent. An exact copy does not establish intent either.
+[Recorded counts](reports/phase9/duplicates.json) cover 7,040 pairs, not 7,040 independent expenses. The reference library necessarily contains the original for each transformed query. These examples have distinctive generated transaction numbers. Lookalike purchases from a recurring merchant, missing identifiers and adversarial edits need separate real-world evaluation. Scores measure reuse detection, not fraudulent intent. An exact copy does not establish intent either.
 
 ## Risk rules
 

@@ -17,9 +17,9 @@ and is excluded from the scores. Agreement alone cannot authorize payment.
 | Currency | 30/30 | 30/30 | 30/30 |
 | Visible total | 30/30 | 30/30 | 30/30 |
 | Correctly withheld cropped total | 2/2 | 1/2 | 0/2 |
-| First call (ms) | 228 | 11,414 | 8,164 |
-| Median (ms) | 217.5 | 2,353.5 | 1,826.5 |
-| P95 (ms) | 272 | 2,449 | 1,973 |
+| First call (ms) | 331 | 8651 | 9636 |
+| Median (ms) | 225.5 | 2369.5 | 1927 |
+| P95 (ms) | 331 | 2541 | 2067 |
 | Ollama reported VRAM (GB) | — | 3.00 | 2.00 |
 
 All 96 scored calls completed without retries. VRAM values are model residency
@@ -46,6 +46,6 @@ Timing starts after opening the image and includes preprocessing or image encodi
 
 ## Reproduction
 
-Use the [setup instructions](../README.md) for live runs. To re-score the saved synthetic predictions without Ollama, run `python -m evaluations.replay evaluations/reports/phase4` in the project environment. Replay verifies paired filenames, image hashes recorded in the manifest and run files, and recomputed summaries. The saved JSON files include individual predictions, timings, errors and model digests.
+Use the [setup instructions](../README.md) for live runs. To re-score the saved synthetic predictions without Ollama, run `python -m evaluations.replay evaluations/reports/phase9` in the project environment. Replay verifies paired filenames, image hashes recorded in the manifest and run files, and recomputed summaries. The saved JSON files include individual predictions, timings, errors and model digests.
 
 Templates and merchant names overlap across development and held-out splits. The comparison covers receipt headers only. It does not measure line-item extraction, policy compliance, fraud detection or performance on real receipts.

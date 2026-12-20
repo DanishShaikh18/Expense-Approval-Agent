@@ -1,32 +1,4 @@
-# Local release and recovery
-
-## Ubuntu quick start
-
-Use Python 3.13, Node 24 or newer, npm and uv 0.14.0. The replay smoke test creates its own temporary ledger. It needs no OCR weights or model service. Run from the repository root.
-
-```bash
-sudo apt-get install -y fonts-dejavu-core
-uv sync --locked --extra assistant --python 3.13
-uv run --no-sync python -m evaluations.workflow
-npm ci --prefix pipelines/tesseract --ignore-scripts
-npm ci --prefix frontend
-npm run build --prefix frontend
-```
-
-For the full local demo use a fresh data directory, then run the following.
-
-```bash
-source .venv/bin/activate
-python -m alembic upgrade head
-python -m pipelines.generation.history --seed 42 --as-of 2026-12-01
-python -m pipelines.generation.enterprise --as-of 2026-12-18
-python -m pipelines.setup_ocr
-python -m pipelines.policies
-python -m backend.api
-python -m uvicorn backend.api:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
-```
-
-Open /app/ locally. See the [dashboard walkthrough](../README.md). Generated images can differ when DejaVu replaces Windows faces. Recorded image hashes and OCR scores apply to the original runtime. The [CI matrix](../.github/workflows/verify.yml) checks Windows and Ubuntu with replay, font rendering, type and lint checks, focused recovery and migration tests and the frontend build. It does not download model weights or require Ollama.
+# Recovery and workload results
 
 ## If a checkpoint is unavailable
 

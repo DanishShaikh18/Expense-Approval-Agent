@@ -62,7 +62,7 @@ def evaluate(folder: Path) -> dict[str, Any]:
 
 if __name__ == "__main__":
     result = evaluate(Settings().data_dir / "receipts-v1")
-    (Path(__file__).parent / "reports" / "duplicates.json").write_text(
+    (Settings().data_dir / "duplicates.json").write_text(
         json.dumps(result, indent=2), encoding="utf8"
     )
     print(result)
